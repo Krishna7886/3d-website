@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sri Dakshin Tiffins | Authentic South Indian Breakfast &amp; Tiffin Centre</title>
+  <meta name="description" content="Freshly prepared South Indian breakfast and tiffins — crispy Masala Dosa, soft Idli, golden Medu Vada, Pongal, and Filter Coffee. Order easily via WhatsApp." />
+  <meta name="theme-color" content="#174B35" />
+
+  <!-- Open Graph Metadata -->
+  <meta property="og:title" content="Sri Dakshin Tiffins | Freshly Prepared. Traditionally Delicious." />
+  <meta property="og:description" content="Authentic South Indian breakfast and tiffins made fresh every morning. Browse our menu and order directly on WhatsApp." />
+  <meta property="og:type" content="restaurant" />
+  <meta property="og:locale" content="en_IN" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Local Business Structured Data (Updated dynamically by app.js from config.js) -->
+  <script type="application/ld+json" id="restaurant-schema">
+    {
+      "@context": "https://schema.org",
+      "@type": "Restaurant",
+      "name": "Sri Dakshin Tiffins",
+      "servesCuisine": "South Indian",
+      "priceRange": "₹",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "42 Temple Road, Malleswaram",
+        "addressLocality": "Bengaluru",
+        "addressRegion": "KA",
+        "postalCode": "560003",
+        "addressCountry": "IN"
+      }
+    }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Sticky Navigation Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand" aria-label="Go to homepage">
+        <span class="brand-mark" aria-hidden="true" id="brand-logo-mark">
+          <svg viewBox="0 0 40 40" width="36" height="36" fill="none">
+            <circle cx="20" cy="20" r="19" fill="#174B35" stroke="#FFC857" stroke-width="2"/>
+            <path d="M10 25C10 18 15 12 28 11C27 21 21 28 10 25Z" fill="#2A7B56"/>
+            <ellipse cx="20" cy="21" rx="8.5" ry="5.5" fill="#FFF8ED"/>
+            <circle cx="20" cy="21" r="2.2" fill="#F28C28"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong class="brand-name" data-config="name">Sri Dakshin Tiffins</strong>
+          <small class="brand-tagline" data-config="tagline">Authentic South Indian Tiffins</small>
+        </span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link">Home</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#menu" class="nav-link">Menu</a>
+        <a href="#combos" class="nav-link">Combos</a>
+        <a href="#gallery" class="nav-link">Gallery</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <!-- Header Actions -->
+      <div class="header-actions">
+        <button type="button" class="cart-trigger" id="header-cart-btn" aria-label="Open shopping cart" aria-controls="cart-drawer" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="cart-label-desktop">Cart</span>
+          <span class="cart-badge" id="header-cart-count">0</span>
+        </button>
+
+        <a href="#menu" class="btn btn-primary btn-sm header-order-cta">Order Now</a>
+
+        <button type="button" class="mobile-menu-toggle" id="mobile-menu-btn" aria-label="Open navigation menu" aria-controls="mobile-nav-drawer" aria-expanded="false">
+          <span class="hamburger-lines" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Slide-in Navigation Panel -->
+  <div class="drawer-backdrop" id="mobile-nav-backdrop" hidden></div>
+  <aside class="mobile-nav-drawer" id="mobile-nav-drawer" aria-label="Mobile Navigation" aria-hidden="true">
+    <div class="mobile-nav-header">
+      <div class="brand-text">
+        <strong class="brand-name" data-config="name">Sri Dakshin Tiffins</strong>
+        <small class="brand-status" id="mobile-open-hours">Open Today: 6:30 AM – 10:30 PM</small>
+      </div>
+      <button type="button" class="icon-btn" id="mobile-nav-close" aria-label="Close navigation menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <nav class="mobile-nav-links">
+      <a href="#home" class="mobile-nav-link">Home</a>
+      <a href="#about" class="mobile-nav-link">About Us</a>
+      <a href="#menu" class="mobile-nav-link">Tiffin Menu</a>
+      <a href="#combos" class="mobile-nav-link">Special Combos</a>
+      <a href="#gallery" class="mobile-nav-link">Food Gallery</a>
+      <a href="#contact" class="mobile-nav-link">Location &amp; Contact</a>
+    </nav>
+
+    <div class="mobile-nav-footer">
+      <button type="button" class="btn btn-primary btn-block" id="mobile-nav-cart-btn">
+        View Cart (<span id="mobile-drawer-cart-count">0</span>)
+      </button>
+      <a href="#menu" class="btn btn-secondary btn-block mobile-nav-order-link">Explore &amp; Order</a>
+    </div>
+  </aside>
+
+  <main id="main-content">
+    <!-- 1. HERO SECTION -->
+    <section class="hero-section" id="home">
+      <div class="hero-bg-glow" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-meta-row">
+            <span class="pill-badge pill-live">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span id="hero-hours-badge">Open 6:30 AM – 10:30 PM</span>
+            </span>
+            <span class="pill-badge pill-special" id="hero-special-badge">Today: Ghee Roast &amp; Filter Kaapi</span>
+          </div>
+
+          <h1 class="hero-title">Freshly Prepared. Traditionally Delicious.</h1>
+
+          <p class="hero-subtitle">
+            Enjoy authentic South Indian breakfast and tiffins made fresh every day — stone-ground batters, steaming soft idlis, golden crispy dosas, and aromatic filter coffee.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#menu" class="btn btn-primary btn-lg">
+              <span>Order Now</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a href="#combos" class="btn btn-outline btn-lg">Explore Combos</a>
+          </div>
+
+          <div class="hero-trust-strip">
+            <div class="trust-item">
+              <span class="veg-dot-badge" aria-label="100% Pure Vegetarian"><span></span></span>
+              <span>100% Pure Veg Kitchen</span>
+            </div>
+            <div class="trust-item">
+              <span aria-hidden="true">🔥</span>
+              <span>Served Piping Hot</span>
+            </div>
+            <div class="trust-item">
+              <span aria-hidden="true">💬</span>
+              <span>Instant WhatsApp Ordering</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3D Interactive South Indian Platter Stage -->
+        <div class="hero-visual">
+          <div class="stage-card" id="hero-3d-stage">
+            <!-- Steam Particles -->
+            <div class="steam-layer" aria-hidden="true">
+              <span class="steam-wisp s1"></span>
+              <span class="steam-wisp s2"></span>
+              <span class="steam-wisp s3"></span>
+            </div>
+
+            <!-- Floating Ingredient Accents (Parallax) -->
+            <div class="floating-spice spice-1" aria-hidden="true" data-parallax="18">🌿</div>
+            <div class="floating-spice spice-2" aria-hidden="true" data-parallax="-14">🌶️</div>
+            <div class="floating-spice spice-3" aria-hidden="true" data-parallax="12">🥥</div>
+
+            <!-- Three.js WebGL Canvas -->
+            <canvas id="hero-3d-canvas" aria-label="Interactive 3D South Indian tiffin platter featuring crispy dosa, steamed idli, medu vada, chutneys, sambar, and filter coffee"></canvas>
+
+            <!-- Graceful CSS/SVG Fallback if WebGL unavailable -->
+            <div class="hero-3d-fallback" id="hero-3d-fallback" hidden>
+              <div class="fallback-plate">
+                <div class="fallback-dosa"></div>
+                <div class="fallback-idli idli-a"></div>
+                <div class="fallback-idli idli-b"></div>
+                <div class="fallback-vada"></div>
+                <div class="fallback-bowl bowl-sambar"></div>
+                <div class="fallback-bowl bowl-chutney"></div>
+              </div>
+            </div>
+
+            <!-- Interactive 3D Camera Focus Switcher -->
+            <div class="stage-controls" role="group" aria-label="3D platter camera views">
+              <button type="button" class="stage-chip active" data-view="platter">Full Platter</button>
+              <button type="button" class="stage-chip" data-view="dosa">Crispy Dosa</button>
+              <button type="button" class="stage-chip" data-view="idli">Idli &amp; Vada</button>
+              <button type="button" class="stage-chip" data-view="coffee">Filter Kaapi</button>
+            </div>
+
+            <p class="stage-hint" id="stage-hint">Drag to rotate 3D platter</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SPECIAL COMBOS SECTION -->
+    <section class="section combos-section" id="combos">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="eyebrow">Value Tiffin Combos</span>
+            <h2 class="section-title">Morning &amp; Family Specials</h2>
+            <p class="section-desc">Curated South Indian platters paired with fresh chutneys, hot sambar, and savings built in.</p>
+          </div>
+        </div>
+
+        <div class="combos-grid" id="combos-grid" aria-live="polite">
+          <!-- Populated dynamically from config.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. INTERACTIVE FOOD MENU SECTION -->
+    <section class="section menu-section" id="menu">
+      <div class="container">
+        <div class="section-header menu-header reveal">
+          <div>
+            <span class="eyebrow">Fresh From Our Tawa &amp; Steamer</span>
+            <h2 class="section-title">Authentic Tiffin Menu</h2>
+            <p class="section-desc">All items served with fresh coconut chutney, spicy red chutney &amp; hot sambar.</p>
+          </div>
+
+          <!-- Menu Search -->
+          <div class="menu-search-wrap">
+            <label for="menu-search" class="sr-only">Search menu items</label>
+            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="search" id="menu-search" class="menu-search-input" placeholder="Search idli, masala dosa, coffee..." autocomplete="off" />
+            <button type="button" class="search-clear-btn" id="menu-search-clear" aria-label="Clear search" hidden>&times;</button>
+          </div>
+        </div>
+
+        <!-- Category Filters (Horizontally scrollable on mobile) -->
+        <div class="category-bar-wrap">
+          <div class="category-pills" id="category-pills" role="tablist" aria-label="Food categories">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Menu Grid -->
+        <div class="menu-grid" id="menu-grid" aria-live="polite">
+          <!-- Loading skeletons shown briefly on init -->
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+        </div>
+
+        <!-- Empty Search/Filter State -->
+        <div class="empty-state" id="menu-empty-state" hidden>
+          <div class="empty-icon" aria-hidden="true">🍽️</div>
+          <h3>No dishes match your search</h3>
+          <p>Try searching for Dosa, Idli, Vada, Pongal, or reset your category filter.</p>
+          <button type="button" class="btn btn-secondary" id="reset-menu-filters">Show All Dishes</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ABOUT US STORYTELLING SECTION -->
+    <section class="section about-section" id="about">
+      <div class="container about-grid">
+        <div class="about-visual reveal">
+          <div class="about-photo-card tilt-card">
+            <img
+              id="about-feature-img"
+              src="https://upload.wikimedia.org/wikipedia/commons/a/a4/Dosai_Chutney_Hotel_Saravana_Bhavan.jpg"
+              alt="Traditional South Indian dosa served with coconut chutney, tomato chutney, and sambar"
+              loading="lazy"
+            />
+            <div class="about-float-badge">
+              <strong>100% Stone-Ground</strong>
+              <span>Fermented naturally overnight</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-content reveal">
+          <span class="eyebrow">Our Culinary Tradition</span>
+          <h2 class="section-title">Crafted Every Dawn with Pure Ingredients</h2>
+          <p class="about-lead">
+            At <span data-config="name">Sri Dakshin Tiffins</span>, every tiffin begins before sunrise — soaking heirloom rice and whole urad dal, grinding fresh coconut, and simmering aromatic sambar with roasted spices and curry leaves.
+          </p>
+
+          <div class="pillars-grid">
+            <article class="pillar-card">
+              <div class="pillar-icon" aria-hidden="true">🥥</div>
+              <div>
+                <h3>Authentic Recipes</h3>
+                <p>Time-honored Udupi &amp; Chennai tiffin craft with zero artificial preservatives.</p>
+              </div>
+            </article>
+            <article class="pillar-card">
+              <div class="pillar-icon" aria-hidden="true">✨</div>
+              <div>
+                <h3>Spotless Hygiene</h3>
+                <p>Open stainless-steel kitchen, filtered water, and fresh cold-pressed oils.</p>
+              </div>
+            </article>
+            <article class="pillar-card">
+              <div class="pillar-icon" aria-hidden="true">🌾</div>
+              <div>
+                <h3>Quality Ingredients</h3>
+                <p>Farm-fresh vegetables, pure cow ghee, and single-estate Chikmagalur coffee.</p>
+              </div>
+            </article>
+            <article class="pillar-card">
+              <div class="pillar-icon" aria-hidden="true">💛</div>
+              <div>
+                <h3>Warm Hospitality</h3>
+                <p>Honest everyday pricing and friendly service for families, students &amp; offices.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FOOD GALLERY SECTION -->
+    <section class="section gallery-section" id="gallery">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="eyebrow">A Feast For The Eyes</span>
+            <h2 class="section-title">Tiffin Gallery</h2>
+            <p class="section-desc">Tap any photograph to view full size.</p>
+          </div>
+        </div>
+
+        <div class="gallery-grid" id="gallery-grid">
+          <!-- Populated dynamically from config.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CUSTOMER REVIEWS SECTION -->
+    <section class="section reviews-section" id="reviews">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="eyebrow">Community Love</span>
+            <h2 class="section-title">What Guests Say</h2>
+            <p class="section-desc" id="reviews-disclaimer">
+              Sample preview testimonials shown below — replace with verified guest reviews in <code>config.js</code>.
+            </p>
+          </div>
+        </div>
+
+        <div class="reviews-grid" id="reviews-grid">
+          <!-- Populated dynamically from config.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. LOCATION & CONTACT SECTION -->
+    <section class="section contact-section" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-card reveal">
+          <span class="eyebrow">Visit Or Reach Us</span>
+          <h2 class="section-title">Location &amp; Hours</h2>
+          <p class="section-desc">Dine in for piping hot tiffins, pick up your takeaway parcel, or order home delivery on WhatsApp.</p>
+
+          <dl class="contact-details">
+            <div class="contact-row">
+              <dt>Address</dt>
+              <dd id="contact-address">42 Temple Road, Malleswaram, Bengaluru 560003</dd>
+            </div>
+            <div class="contact-row">
+              <dt>Opening Hours</dt>
+              <dd id="contact-hours">Daily: 6:30 AM – 10:30 PM</dd>
+            </div>
+            <div class="contact-row">
+              <dt>Phone</dt>
+              <dd><a href="tel:+919876543210" id="contact-phone-link">+91 98765 43210</a></dd>
+            </div>
+            <div class="contact-row">
+              <dt>WhatsApp Orders</dt>
+              <dd id="contact-whatsapp-display">+91 98765 43210</dd>
+            </div>
+          </dl>
+
+          <div class="contact-actions">
+            <a href="tel:+919876543210" class="btn btn-secondary" id="action-call-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+              <span>Call Us</span>
+            </a>
+
+            <button type="button" class="btn btn-whatsapp" id="action-whatsapp-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.12c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.8-4.18-4.94-4.37-.15-.19-1.18-1.57-1.18-3s.75-2.13 1.01-2.42c.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .89 2.15.07.15.12.32.02.51-.1.19-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.65-.15.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.7-.17 1.38z"/>
+              </svg>
+              <span>WhatsApp Chat</span>
+            </button>
+
+            <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer" class="btn btn-outline" id="action-directions-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polygon points="3 11 22 2 13 21 11 13 3 11"></polygon>
+              </svg>
+              <span>Get Directions</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="map-card reveal">
+          <div class="map-visual">
+            <div class="map-pin-pulse" aria-hidden="true">
+              <span>📍</span>
+            </div>
+            <div class="map-info-box">
+              <strong data-config="name">Sri Dakshin Tiffins</strong>
+              <p id="map-card-address">42 Temple Road, Malleswaram, Bengaluru</p>
+              <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" id="map-open-link">
+                Open in Google Maps
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong class="footer-brand" data-config="name">Sri Dakshin Tiffins</strong>
+        <p class="footer-note">Authentic South Indian breakfast &amp; tiffins prepared fresh daily. Instant ordering via WhatsApp.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="#combos">Combos</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-owner-tools">
+        <button type="button" class="footer-tool-btn" id="open-owner-config-btn">
+          Owner Menu &amp; Config Studio
+        </button>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; <span id="current-year">2026</span> <span data-config="name">Sri Dakshin Tiffins</span>. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- MOBILE STICKY CART BAR (Visible when cart has items on small screens) -->
+  <div class="mobile-sticky-cart" id="mobile-sticky-cart" hidden>
+    <button type="button" class="mobile-sticky-cart-btn" id="mobile-sticky-cart-btn">
+      <span class="msc-left">
+        <strong id="msc-count">0 items</strong>
+        <span id="msc-total">Rs. 0</span>
+      </span>
+      <span class="msc-right">View Cart &amp; Checkout &rarr;</span>
+    </button>
+  </div>
+
+  <!-- FLOATING WHATSAPP BUTTON -->
+  <button type="button" class="floating-whatsapp" id="floating-whatsapp-btn" aria-label="Chat with us on WhatsApp">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.12c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.8-4.18-4.94-4.37-.15-.19-1.18-1.57-1.18-3s.75-2.13 1.01-2.42c.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .89 2.15.07.15.12.32.02.51-.1.19-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.65-.15.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.7-.17 1.38z"/>
+    </svg>
+    <span class="floating-wa-tooltip">WhatsApp Us</span>
+  </button>
+
+  <!-- CART DRAWER (Side Drawer on Desktop, Full-Height Sheet on Mobile) -->
+  <div class="drawer-backdrop" id="cart-backdrop" hidden></div>
+  <aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title" aria-hidden="true">
+    <div class="cart-drawer-header">
+      <div>
+        <h2 id="cart-drawer-title">Your Tiffin Cart</h2>
+        <p class="cart-drawer-sub" id="cart-drawer-subtitle">0 items added</p>
+      </div>
+      <button type="button" class="icon-btn" id="cart-close-btn" aria-label="Close cart">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="cart-drawer-body" id="cart-items-container">
+      <!-- Empty Cart State -->
+      <div class="cart-empty" id="cart-empty-state">
+        <div class="empty-icon" aria-hidden="true">🧺</div>
+        <h3>Your cart is empty</h3>
+        <p>Add piping hot idlis, crispy dosas, or a value breakfast combo to get started.</p>
+        <button type="button" class="btn btn-primary" id="cart-continue-empty-btn">Browse Menu</button>
+      </div>
+
+      <!-- Cart Items List -->
+      <ul class="cart-list" id="cart-list"></ul>
+    </div>
+
+    <div class="cart-drawer-footer" id="cart-drawer-footer" hidden>
+      <div class="cart-totals">
+        <div class="total-row">
+          <span>Subtotal</span>
+          <strong id="cart-subtotal">Rs. 0</strong>
+        </div>
+        <div class="total-row">
+          <span>Delivery Charge <small id="cart-delivery-note">(Home Delivery)</small></span>
+          <strong id="cart-delivery">Rs. 0</strong>
+        </div>
+        <div class="total-row grand-total">
+          <span>Grand Total</span>
+          <strong id="cart-grand-total">Rs. 0</strong>
+        </div>
+      </div>
+
+      <div class="cart-footer-actions">
+        <button type="button" class="btn btn-outline" id="cart-continue-btn">Continue Shopping</button>
+        <button type="button" class="btn btn-primary" id="proceed-checkout-btn">Proceed to Checkout</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- CHECKOUT & WHATSAPP REVIEW MODAL -->
+  <div class="modal-backdrop" id="checkout-modal-backdrop" hidden>
+    <div class="modal-dialog checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-modal-title">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow" id="checkout-step-label">Step 1 of 2 &bull; Customer Details</span>
+          <h2 id="checkout-modal-title">Complete Your Order</h2>
+        </div>
+        <button type="button" class="icon-btn" id="checkout-close-btn" aria-label="Close checkout">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Step 1: Customer Details Form -->
+      <form id="checkout-form" class="modal-body" novalidate>
+        <div class="order-type-toggle" role="radiogroup" aria-label="Order Type">
+          <label class="type-option">
+            <input type="radio" name="orderType" value="Home Delivery" checked />
+            <span>🛵 Home Delivery</span>
+          </label>
+          <label class="type-option">
+            <input type="radio" name="orderType" value="Takeaway" />
+            <span>🛍️ Takeaway (No Delivery Fee)</span>
+          </label>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="cust-name">Full Name <span class="req">*</span></label>
+            <input type="text" id="cust-name" name="customerName" required autocomplete="name" placeholder="e.g. Karthik Rao" />
+            <span class="field-error" id="err-name"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="cust-phone">Mobile Number <span class="req">*</span></label>
+            <input type="tel" id="cust-phone" name="customerPhone" required inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile number" />
+            <span class="field-error" id="err-phone"></span>
+          </div>
+        </div>
+
+        <div class="form-group" id="address-group">
+          <label for="cust-address">Delivery Address <span class="req">*</span></label>
+          <textarea id="cust-address" name="deliveryAddress" rows="2" required autocomplete="street-address" placeholder="Flat / House No., Street, Area"></textarea>
+          <span class="field-error" id="err-address"></span>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="cust-landmark">Landmark</label>
+            <input type="text" id="cust-landmark" name="landmark" placeholder="Near temple, park, or gate" />
+          </div>
+
+          <div class="form-group">
+            <label for="cust-time">Preferred Time</label>
+            <select id="cust-time" name="preferredTime">
+              <option value="As soon as possible (25–35 mins)">As soon as possible (25–35 mins)</option>
+              <option value="Morning (7:30 AM – 9:00 AM)">Morning (7:30 AM – 9:00 AM)</option>
+              <option value="Mid-Morning (9:00 AM – 11:00 AM)">Mid-Morning (9:00 AM – 11:00 AM)</option>
+              <option value="Lunch (12:30 PM – 2:30 PM)">Lunch (12:30 PM – 2:30 PM)</option>
+              <option value="Evening Tiffin (5:00 PM – 7:30 PM)">Evening Tiffin (5:00 PM – 7:30 PM)</option>
+              <option value="Dinner (7:30 PM – 10:00 PM)">Dinner (7:30 PM – 10:00 PM)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="cust-instructions">Additional Cooking / Delivery Instructions</label>
+          <input type="text" id="cust-instructions" name="instructions" placeholder="e.g. Extra coconut chutney, crisp dosa, less spicy" />
+        </div>
+
+        <div class="checkout-mini-summary" id="checkout-mini-summary"></div>
+
+        <div class="modal-footer-actions">
+          <button type="button" class="btn btn-outline" id="checkout-back-cart-btn">Back to Cart</button>
+          <button type="submit" class="btn btn-primary">Review Order &rarr;</button>
+        </div>
+      </form>
+
+      <!-- Step 2: Order Review & WhatsApp Confirmation -->
+      <div id="checkout-review-step" class="modal-body" hidden>
+        <div class="notice-banner" id="whatsapp-config-warning" hidden></div>
+
+        <div class="notice-banner notice-info">
+          <strong>Important:</strong> Clicking <em>Place Order on WhatsApp</em> opens WhatsApp with your pre-filled order. Your order is only received after you tap <strong>Send</strong> inside WhatsApp. Your cart stays saved here if you return.
+        </div>
+
+        <div class="review-box">
+          <h3>Order &amp; WhatsApp Message Preview</h3>
+          <pre id="whatsapp-message-preview" class="wa-preview-text"></pre>
+        </div>
+
+        <div class="modal-footer-actions review-actions">
+          <button type="button" class="btn btn-outline" id="review-edit-details-btn">&larr; Edit Details</button>
+          <button type="button" class="btn btn-secondary" id="copy-order-msg-btn">Copy Text</button>
+          <button type="button" class="btn btn-whatsapp" id="confirm-whatsapp-btn">
+            Place Order on WhatsApp
+          </button>
+        </div>
+
+        <div class="post-wa-actions" id="post-wa-actions" hidden>
+          <p>WhatsApp opened! Once you have pressed <strong>Send</strong> in WhatsApp, you can clear your cart or keep browsing.</p>
+          <button type="button" class="btn btn-outline btn-sm" id="clear-cart-after-order-btn">Clear Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GALLERY LIGHTBOX MODAL -->
+  <div class="modal-backdrop lightbox-backdrop" id="lightbox-backdrop" hidden>
+    <div class="lightbox-dialog" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption">
+      <button type="button" class="icon-btn lightbox-close" id="lightbox-close-btn" aria-label="Close image preview">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <img id="lightbox-img" src="" alt="" />
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <!-- OWNER LOCAL PREVIEW & CONFIG EXPORT STUDIO -->
+  <div class="modal-backdrop" id="owner-modal-backdrop" hidden>
+    <div class="modal-dialog owner-modal" role="dialog" aria-modal="true" aria-labelledby="owner-modal-title">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow">Local Browser Preview &amp; Export</span>
+          <h2 id="owner-modal-title">Owner Configurator</h2>
+        </div>
+        <button type="button" class="icon-btn" id="owner-close-btn" aria-label="Close configurator">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="notice-banner notice-info">
+          Changes here preview instantly in this browser and let you download an updated <code>config.js</code> file. For multi-user live admin editing in production, connect an authenticated backend API rather than storing credentials in frontend code.
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="cfg-name">Restaurant Name</label>
+            <input type="text" id="cfg-name" />
+          </div>
+          <div class="form-group">
+            <label for="cfg-whatsapp">WhatsApp Number (Country code + digits, e.g. 919876543210)</label>
+            <input type="text" id="cfg-whatsapp" inputmode="numeric" />
+          </div>
+          <div class="form-group">
+            <label for="cfg-hours">Opening Hours</label>
+            <input type="text" id="cfg-hours" />
+          </div>
+          <div class="form-group">
+            <label for="cfg-delivery">Home Delivery Charge (Rs.)</label>
+            <input type="number" id="cfg-delivery" min="0" step="1" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="cfg-address">Restaurant Address</label>
+          <input type="text" id="cfg-address" />
+        </div>
+
+        <h3 class="owner-subhead">Menu Item Prices &amp; Availability</h3>
+        <div id="owner-menu-editor" class="owner-menu-editor"></div>
+
+        <div class="modal-footer-actions">
+          <button type="button" class="btn btn-outline" id="owner-reset-btn">Reset to config.js</button>
+          <button type="button" class="btn btn-secondary" id="owner-download-btn">Download config.js</button>
+          <button type="button" class="btn btn-primary" id="owner-save-preview-btn">Apply Preview</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Scripts: Three.js UMD + Config + Application Logic -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
