@@ -1,0 +1,326 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Login &amp; Order Tracker — Dakshin Craft</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-orange': '#F28C28',
+        'deep-green': '#174B35',
+        'cream-bg': '#FFF8ED',
+        'golden-yellow': '#FFC857',
+        'charcoal': '#252525',
+        'success': '#174B35',
+        'warning': '#AE5E00',
+        'light-primary': '#914D00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#F28C28',
+        'light-on-primary-container': '#2F1500',
+        'light-secondary': '#174B35',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#B8EFD0',
+        'light-on-secondary-container': '#002113',
+        'light-tertiary': '#7B5800',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFC857',
+        'light-on-tertiary-container': '#261900',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'light-background': '#FFF8ED',
+        'light-on-background': '#252525',
+        'light-surface': '#FFF8ED',
+        'light-surface-dim': '#EADCCB',
+        'light-surface-bright': '#FFFDF9',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF2DF',
+        'light-surface-container': '#F9E9D2',
+        'light-surface-container-high': '#F2DFC4',
+        'light-surface-container-highest': '#EAD3B5',
+        'light-on-surface': '#252525',
+        'light-surface-variant': '#F8DDCB',
+        'light-on-surface-variant': '#554336',
+        'light-outline': '#887364',
+        'light-outline-variant': '#DBC2B0',
+        'light-inverse-surface': '#252525',
+        'light-inverse-on-surface': '#FFF8ED',
+        'light-inverse-primary': '#FFB77D',
+        'light-shadow': '#2F1500',
+        'light-scrim': '#1B1C1C',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Yrsa"', 'sans-serif'],
+        'headline': ['"Yrsa"', 'sans-serif'],
+        'title': ['"Merriweather Sans"', 'sans-serif'],
+        'body': ['"Merriweather Sans"', 'sans-serif'],
+        'label': ['"Merriweather Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'card-hover': '240ms',
+        'surface-enter': '300ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-hover': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Yrsa:wght@600;700&amp;family=Merriweather+Sans:wght@400;600;700&amp;family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- HEADER -->
+    <header class="sticky top-0 z-40 bg-light-surface/95 backdrop-blur-md border-b border-light-outline-variant/40">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl h-20 flex items-center justify-between gap-gutter-md">
+        <a href="../dakshin-craft-home/DakshinCraftHome.html" class="flex items-center gap-gutter-sm">
+          <div class="w-11 h-11 rounded-full bg-light-secondary text-light-on-secondary flex items-center justify-center shadow-sm">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">ramen_dining</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-lg text-light-on-surface leading-tight" data-design-text-token="title-lg">Dakshin Craft</span>
+            <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Customer Portal</span>
+          </div>
+        </a>
+
+        <nav aria-label="Portal navigation" class="hidden md:flex items-center gap-gutter-lg">
+          <a href="../dakshin-craft-home/DakshinCraftHome.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors">Storefront</a>
+          <span class="font-label text-label-lg text-light-primary">Customer Orders</span>
+          <a href="../dakshin-craft-owner/OwnerPortal.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-secondary transition-colors">Owner Login</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button id="cust-auth-toggle-btn" type="button" class="inline-flex items-center gap-1.5 px-gutter-md py-2.5 min-h-[44px] rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container font-label text-label-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">swap_horiz</span>
+            <span id="cust-auth-toggle-label">Switch Customer</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-5xl w-full mx-auto px-gutter-md lg:px-gutter-xl py-gutter-xl space-y-gutter-xl">
+
+      <!-- CUSTOMER LOGIN CARD -->
+      <section id="customer-login-section" class="hidden max-w-md mx-auto py-gutter-xl">
+        <div class="bg-light-surface-container-lowest rounded-xl p-gutter-xl shadow-lg border border-light-outline-variant/50 space-y-gutter-lg">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-12 h-12 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">person</span>
+            </div>
+            <div>
+              <h1 class="font-headline text-headline-md text-light-on-surface">Customer Login</h1>
+              <p class="font-body text-body-md text-light-on-surface-variant">Track your live tiffin order status</p>
+            </div>
+          </div>
+
+          <form id="customer-login-form" class="space-y-gutter-md" novalidate>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-light-on-surface">Your Name</span>
+              <input id="login-cust-name" type="text" value="Ananya R." required class="w-full min-h-[44px] px-gutter-md py-2 rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus-visible:ring-2 focus-visible:ring-light-primary outline-none font-body text-body-md">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-light-on-surface">Mobile Number</span>
+              <input id="login-cust-phone" type="tel" inputmode="numeric" value="9876501234" required class="w-full min-h-[44px] px-gutter-md py-2 rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus-visible:ring-2 focus-visible:ring-light-primary outline-none font-body text-body-md">
+            </label>
+            <p id="cust-login-error" role="alert" class="hidden p-gutter-sm rounded-DEFAULT bg-light-error-container text-light-on-error-container font-label text-label-sm"></p>
+            <button type="submit" class="w-full min-h-[48px] rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-on-primary-container transition-colors">
+              Sign In &amp; View Orders
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- CUSTOMER ORDERS TRACKER -->
+      <section id="customer-orders-section" class="space-y-gutter-lg">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
+          <div>
+            <p id="welcome-cust-label" class="font-label text-label-sm text-light-primary">Signed in as Ananya R. (9876501234)</p>
+            <h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface">My Tiffin Orders</h1>
+          </div>
+          <a href="../dakshin-craft-home/DakshinCraftHome.html#menu" class="inline-flex items-center justify-center gap-1.5 px-gutter-lg py-2.5 min-h-[44px] rounded-full bg-light-primary text-light-on-primary font-label text-label-lg self-start sm:self-auto">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_shopping_cart</span>
+            <span>Order More Food</span>
+          </a>
+        </div>
+
+        <div id="customer-orders-list" class="space-y-gutter-md">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    const FALLBACK_ORDERS = [
+      {
+        id: "DC-1042",
+        createdAt: "Dec 4, 08:15 AM",
+        customerName: "Ananya R.",
+        phone: "9876501234",
+        orderType: "Home Delivery",
+        address: "18 Luz Church Road, Mylapore",
+        landmark: "Near Nageswara Rao Park",
+        items: "Masala Dosa x 2, Brass Filter Coffee x 2",
+        total: 200,
+        status: "On the Way"
+      }
+    ];
+
+    let activeCustomer = { name: "Ananya R.", phone: "9876501234" };
+    let showLoginForm = false;
+
+    try {
+      const savedSession = JSON.parse(localStorage.getItem("dakshin_craft_customer_session") || "null");
+      if (savedSession && savedSession.phone) activeCustomer = savedSession;
+    } catch (e) { /* Ignore */ }
+
+    function getOrders() {
+      try {
+        const raw = JSON.parse(localStorage.getItem("dakshin_craft_orders") || "[]");
+        return raw.length > 0 ? raw : FALLBACK_ORDERS;
+      } catch (e) {
+        return FALLBACK_ORDERS;
+      }
+    }
+
+    function renderCustomerOrders() {
+      document.getElementById("welcome-cust-label").textContent = `Signed in as ${activeCustomer.name} (${activeCustomer.phone})`;
+      const all = getOrders();
+      const mine = all.filter(o => o.phone.replace(/\D/g, "") === activeCustomer.phone.replace(/\D/g, ""));
+      const list = mine.length > 0 ? mine : all.slice(0, 2);
+
+      const container = document.getElementById("customer-orders-list");
+      container.innerHTML = list.map(order => {
+        const stepIdx = order.status === "Delivered" ? 2 : (order.status === "On the Way" ? 1 : 0);
+        return `
+          <article class="bg-light-surface-container-lowest rounded-xl p-gutter-lg border border-light-outline-variant/50 shadow-sm space-y-gutter-md">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant/30">
+              <div>
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="font-mono text-title-md text-light-primary">${order.id}</span>
+                  <span class="font-label text-label-sm text-light-on-surface-variant">${order.createdAt}</span>
+                </div>
+                <p class="font-body text-body-md text-light-on-surface mt-1">${order.items}</p>
+              </div>
+              <div class="text-left sm:text-right">
+                <p class="font-mono text-title-lg text-light-on-surface tabular-nums">Rs. ${order.total}</p>
+                <p class="font-label text-label-sm text-light-on-surface-variant">${order.orderType}</p>
+              </div>
+            </div>
+
+            <!-- 3-Step Live Status Bar -->
+            <div class="grid grid-cols-3 gap-gutter-sm">
+              <div class="p-gutter-sm rounded-DEFAULT ${stepIdx >= 0 ? "bg-light-secondary-container text-light-on-secondary-container" : "bg-light-surface-container-low text-light-on-surface-variant"} text-center">
+                <p class="font-label text-label-sm">1. Ordered</p>
+              </div>
+              <div class="p-gutter-sm rounded-DEFAULT ${stepIdx >= 1 ? "bg-light-tertiary-container text-light-on-tertiary-container" : "bg-light-surface-container-low text-light-on-surface-variant"} text-center">
+                <p class="font-label text-label-sm">2. On the Way</p>
+              </div>
+              <div class="p-gutter-sm rounded-DEFAULT ${stepIdx >= 2 ? "bg-light-secondary text-light-on-secondary" : "bg-light-surface-container-low text-light-on-surface-variant"} text-center">
+                <p class="font-label text-label-sm">3. Delivered</p>
+              </div>
+            </div>
+
+            <p class="font-body text-body-md text-light-on-surface-variant">
+              <strong>Delivery:</strong> ${order.address}${order.landmark && order.landmark !== "—" ? ` (${order.landmark})` : ""}
+            </p>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function syncView() {
+      document.getElementById("customer-login-section").classList.toggle("hidden", !showLoginForm);
+      document.getElementById("customer-orders-section").classList.toggle("hidden", showLoginForm);
+      document.getElementById("cust-auth-toggle-label").textContent = showLoginForm ? "View Orders" : "Switch Customer";
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      syncView();
+      renderCustomerOrders();
+
+      document.getElementById("cust-auth-toggle-btn").addEventListener("click", () => {
+        showLoginForm = !showLoginForm;
+        syncView();
+      });
+
+      document.getElementById("customer-login-form").addEventListener("submit", e => {
+        e.preventDefault();
+        const name = document.getElementById("login-cust-name").value.trim();
+        const phone = document.getElementById("login-cust-phone").value.trim();
+        const err = document.getElementById("cust-login-error");
+        if (!name || phone.replace(/\D/g, "").length < 10) {
+          err.textContent = "Please enter your name and a valid 10-digit mobile number.";
+          err.classList.remove("hidden");
+          return;
+        }
+        err.classList.add("hidden");
+        activeCustomer = { name, phone };
+        try {
+          localStorage.setItem("dakshin_craft_customer_session", JSON.stringify(activeCustomer));
+        } catch (errStore) { /* Ignore */ }
+        showLoginForm = false;
+        syncView();
+        renderCustomerOrders();
+      });
+    });
+  </script>
+
+
+</body></html>
