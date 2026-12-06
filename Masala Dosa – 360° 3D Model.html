@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dosa – 360° 3D Model</title>
+<style>
+:root{--bg1:#fbf1dc;--bg2:#ecd2a0;--fg:#3b2412;--muted:#7a5a3a;--btn:rgba(255,255,255,.75);--btnb:#c9a36a;--on:#b8651b;--onfg:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#33231a;--bg2:#110b07;--fg:#f6e7cf;--muted:#c9ab82;--btn:rgba(58,42,28,.8);--btnb:#6b4d2c;--on:#f0a24a;--onfg:#1b1006}}
+:root[data-theme="dark"]{--bg1:#33231a;--bg2:#110b07;--fg:#f6e7cf;--muted:#c9ab82;--btn:rgba(58,42,28,.8);--btnb:#6b4d2c;--on:#f0a24a;--onfg:#1b1006}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(ellipse at 50% 40%,var(--bg1),var(--bg2));color:var(--fg);font-family:Georgia,"Times New Roman",serif;overflow:hidden}
+#stage{position:absolute;inset:0;touch-action:none;cursor:grab}
+#stage:active{cursor:grabbing}
+canvas{display:block;width:100%;height:100%}
+header{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);left:0;right:0;text-align:center;pointer-events:none;padding:0 16px}
+h1{margin:0;font-size:clamp(20px,4.5vw,30px);letter-spacing:.02em}
+header p{margin:4px 0 0;font-size:13px;color:var(--muted);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+nav{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);left:0;right:0;display:flex;gap:10px;justify-content:center}
+button{font:600 14px system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--fg);background:var(--btn);border:1px solid var(--btnb);border-radius:999px;padding:10px 18px;cursor:pointer;backdrop-filter:blur(6px)}
+button[aria-pressed="true"]{background:var(--on);color:var(--onfg);border-color:var(--on)}
+#msg{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:24px;color:var(--muted);font-family:system-ui,sans-serif}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<header><h1>Masala Dosa · 3D</h1><p>Drag to rotate in any direction · scroll or pinch to zoom</p></header>
+<nav>
+<button id="spin" aria-pressed="true">Auto-spin</button>
+<button id="flip">Flip</button>
+<button id="reset">Reset</button>
+</nav>
+<div id="msg">The 3D view couldn’t start on this device.</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+var msg=document.getElementById('msg');
+function fail(){msg.style.display='flex'}
+if(typeof THREE==='undefined'){fail();return}
+var stage=document.getElementById('stage'),renderer;
+try{
+  renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+}catch(e){fail();return}
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+stage.appendChild(renderer.domElement);
+
+var scene=new THREE.Scene();
+var camera=new THREE.PerspectiveCamera(38,1,.1,100);
+
+scene.add(new THREE.HemisphereLight(0xfff1dc,0x6a4a2c,.95));
+var key=new THREE.DirectionalLight(0xffffff,.9);
+key.position.set(6,12,7);key.castShadow=true;
+key.shadow.mapSize.set(1024,1024);
+var sc=key.shadow.camera;sc.left=-8;sc.right=8;sc.top=8;sc.bottom=-8;sc.near=1;sc.far=40;
+key.shadow.bias=-.0008;
+scene.add(key);
+var fill=new THREE.DirectionalLight(0xffe2c0,.45);fill.position.set(-6,-5,-5);scene.add(fill);
+
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+
+function dosaTexture(){
+  var S=1024,c=document.createElement('canvas');c.width=c.height=S;
+  var g=c.getContext('2d'),R=rng(7),H=S/2;
+  var gr=g.createRadialGradient(H,H,0,H,H,H);
+  gr.addColorStop(0,'#ebbb6c');gr.addColorStop(.6,'#dca24b');gr.addColorStop(1,'#bd7a2c');
+  g.fillStyle=gr;g.fillRect(0,0,S,S);
+  g.lineCap='round';
+  var pass=[['rgba(150,85,25,.2)',0],['rgba(255,226,160,.25)',7]];
+  pass.forEach(function(p){
+    g.strokeStyle=p[0];g.lineWidth=9;g.beginPath();
+    for(var t=0;t<62;t+=.04){var r=t*8+p[1],x=H+Math.cos(t)*r,y=H+Math.sin(t)*r;t?g.lineTo(x,y):g.moveTo(x,y)}
+    g.stroke();
+  });
+  function pt(){var a=R()*6.2832,d=Math.sqrt(R())*H*.97;return[H+Math.cos(a)*d,H+Math.sin(a)*d,d/H]}
+  var i,p;
+  for(i=0;i<5500;i++){p=pt();g.strokeStyle='rgba(120,62,15,'+(.1+.22*p[2])+')';g.lineWidth=1.5;g.beginPath();g.arc(p[0],p[1],3+R()*12,R()*6,R()*6+2);g.stroke()}
+  for(i=0;i<1000;i++){p=pt();g.fillStyle='rgba(110,55,12,'+(.1+.28*p[2]*p[2])+')';g.beginPath();g.arc(p[0],p[1],4+R()*16,0,6.2832);g.fill()}
+  for(i=0;i<500;i++){p=pt();var rr=6+R()*18,rg=g.createRadialGradient(p[0],p[1],0,p[0],p[1],rr);
+    rg.addColorStop(0,'rgba(255,238,196,.4)');rg.addColorStop(1,'rgba(255,238,196,0)');g.fillStyle=rg;g.beginPath();g.arc(p[0],p[1],rr,0,6.2832);g.fill()}
+  var t=new THREE.CanvasTexture(c);t.anisotropy=8;return t;
+}
+
+function makeDosa(){
+  var Rr=2.9,T=.07,N=64,pts=[],i;
+  for(i=0;i<=N;i++)pts.push(new THREE.Vector2(Rr*i/N+.0001,T));
+  pts.push(new THREE.Vector2(Rr*1.004,T*.5));
+  for(i=N;i>=0;i--)pts.push(new THREE.Vector2(Rr*i/N+.0001,0));
+  var geo=new THREE.LatheGeometry(pts,160);
+  var pos=geo.attributes.position,uv=[];
+  for(i=0;i<pos.count;i++){
+    var x=pos.getX(i),y=pos.getY(i),z=pos.getZ(i);
+    uv.push(x/(2*Rr)+.5,z/(2*Rr)+.5);
+    var u=Math.hypot(x,z)/Rr,th=Math.atan2(z,x);
+    var f=1+.035*Math.sin(3*th+1)+.022*Math.sin(7*th+.5)+.012*Math.sin(13*th);
+    y+=Math.pow(u,5)*(.16+.1*Math.sin(5*th+2)+.07*Math.sin(11*th+1))+.015*u*Math.sin(u*14+th*2);
+    pos.setXYZ(i,x*f,y,z*f);
+  }
+  geo.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+  geo.computeVertexNormals();
+  var tex=dosaTexture();
+  var m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({map:tex,bumpMap:tex,bumpScale:.6,roughness:.78,metalness:0,side:THREE.DoubleSide}));
+  m.castShadow=m.receiveShadow=true;return m;
+}
+
+var steel=new THREE.MeshPhongMaterial({color:0xd5d9de,specular:0xffffff,shininess:90,side:THREE.DoubleSide});
+function lathe(arr,mat){
+  var m=new THREE.Mesh(new THREE.LatheGeometry(arr.map(function(p){return new THREE.Vector2(p[0],p[1])}),96),mat);
+  m.castShadow=m.receiveShadow=true;return m;
+}
+function makePlate(){
+  return lathe([[0,.03],[4.2,.03],[4.8,.14],[5.3,.42],[5.5,.64],[5.56,.68],[5.5,.72],[5.42,.62],[5.2,.36],[4.7,.08],[0,0]],steel);
+}
+function makeBowl(fillColor,dots){
+  var b=new THREE.Group();
+  b.add(lathe([[0,0],[.45,0],[.7,.3],[.85,.7],[.9,.95],[.9,1],[.85,1],[.8,.9],[.65,.5],[.4,.2],[0,.17]],steel));
+  var f=new THREE.Mesh(new THREE.CircleGeometry(.76,48),new THREE.MeshStandardMaterial({color:fillColor,roughness:.5}));
+  f.rotation.x=-Math.PI/2;f.position.y=.78;b.add(f);
+  var R=rng(dots.seed),dm=new THREE.MeshStandardMaterial({color:dots.color,roughness:.6});
+  for(var i=0;i<dots.n;i++){
+    var a=R()*6.28,d=Math.sqrt(R())*.68,s=new THREE.Mesh(new THREE.SphereGeometry(dots.r*(.6+R()*.8),8,6),dm);
+    s.position.set(Math.cos(a)*d,.8,Math.sin(a)*d);b.add(s);
+  }
+  return b;
+}
+
+var model=new THREE.Group();
+model.add(makePlate());
+var dosa=makeDosa();dosa.position.set(-.8,.035,0);dosa.rotation.y=.4;model.add(dosa);
+var b1=makeBowl(0xeef0dc,{n:16,r:.05,color:0x2a3a1a,seed:3});b1.position.set(3.7,.1,1.7);model.add(b1);
+var b2=makeBowl(0xc2561a,{n:10,r:.09,color:0xe8a23a,seed:9});b2.position.set(3.9,.1,-1.6);model.add(b2);
+scene.add(model);
+
+var home=new THREE.Quaternion().setFromEuler(new THREE.Euler(0,-.5,0));
+model.quaternion.copy(home);
+
+var DIST0=15,dist=DIST0,fit=1;
+function place(){camera.position.set(0,.5,.866).multiplyScalar(dist*fit);camera.lookAt(0,0,0)}
+function resize(){
+  var w=stage.clientWidth||1,h=stage.clientHeight||1;
+  renderer.setSize(w,h);camera.aspect=w/h;
+  fit=camera.aspect<1.1?Math.min(2,1.1/camera.aspect):1;
+  camera.updateProjectionMatrix();place();
+}
+if(window.ResizeObserver)new ResizeObserver(resize).observe(stage);
+window.addEventListener('resize',resize);resize();
+
+var AX=new THREE.Vector3(1,0,0),AY=new THREE.Vector3(0,1,0);
+var vel={x:0,y:0},ptrs=new Map(),pinch=0,autoOn=true,target=null;
+function spin(dx,dy){
+  var qx=new THREE.Quaternion().setFromAxisAngle(AY,dx),qy=new THREE.Quaternion().setFromAxisAngle(AX,dy);
+  model.quaternion.premultiply(qy).premultiply(qx);
+}
+stage.addEventListener('pointerdown',function(e){
+  try{stage.setPointerCapture(e.pointerId)}catch(_){}
+  ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});target=null;vel.x=vel.y=0;
+  if(ptrs.size===2){var a=Array.from(ptrs.values());pinch=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)}
+});
+stage.addEventListener('pointermove',function(e){
+  var p=ptrs.get(e.pointerId);if(!p)return;
+  var dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;
+  if(ptrs.size===1){vel.x=dx*.01;vel.y=dy*.01;spin(vel.x,vel.y)}
+  else if(ptrs.size===2){
+    var a=Array.from(ptrs.values()),d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);
+    if(pinch)setDist(dist*pinch/d);pinch=d;
+  }
+});
+function up(e){ptrs.delete(e.pointerId);pinch=0}
+stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);
+function setDist(v){dist=Math.max(7,Math.min(28,v));place()}
+stage.addEventListener('wheel',function(e){e.preventDefault();setDist(dist*(1+e.deltaY*.001))},{passive:false});
+
+var spinBtn=document.getElementById('spin');
+spinBtn.addEventListener('click',function(){autoOn=!autoOn;spinBtn.setAttribute('aria-pressed',autoOn)});
+document.getElementById('flip').addEventListener('click',function(){
+  target=new THREE.Quaternion().setFromAxisAngle(AX,Math.PI).multiply(model.quaternion);vel.x=vel.y=0;
+});
+document.getElementById('reset').addEventListener('click',function(){target=home.clone();vel.x=vel.y=0;setDist(DIST0)});
+
+function loop(){
+  requestAnimationFrame(loop);
+  if(!ptrs.size){
+    if(target){
+      model.quaternion.slerp(target,.12);
+      if(model.quaternion.angleTo(target)<.002){model.quaternion.copy(target);target=null}
+    }else if(Math.abs(vel.x)>.0004||Math.abs(vel.y)>.0004){
+      spin(vel.x,vel.y);vel.x*=.94;vel.y*=.94;
+    }else if(autoOn){spin(.005,0)}
+  }
+  renderer.render(scene,camera);
+}
+loop();
+})();
+</script>
+</body>
+</html>
