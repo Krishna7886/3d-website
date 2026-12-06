@@ -1,0 +1,1074 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saffron &amp; Steam — 3D Tiffin Centre</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-red': '#B91C1C',
+        'brand-pink': '#FF2A7A',
+        'brand-orange': '#FF6B1A',
+        'brand-gold': '#F4B41A',
+        'brand-cream': '#FFF8F0',
+        'brand-black': '#141115',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#93000B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#B91C1C',
+        'light-on-primary-container': '#FFCDC7',
+        'light-secondary': '#A43E00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FE6A19',
+        'light-on-secondary-container': '#591E00',
+        'light-tertiary': '#8F003E',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#BB0053',
+        'light-on-tertiary-container': '#FFCBD4',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F0',
+        'light-on-background': '#1E1A1F',
+        'light-surface': '#FFF8F0',
+        'light-surface-dim': '#DFD8DE',
+        'light-surface-bright': '#FFF7FC',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FAF1F7',
+        'light-surface-container': '#F4ECF1',
+        'light-surface-container-high': '#EEE6EC',
+        'light-surface-container-highest': '#E8E0E6',
+        'light-on-surface': '#1E1A1F',
+        'light-surface-variant': '#FFDAD6',
+        'light-on-surface-variant': '#5B403D',
+        'light-outline': '#8F6F6C',
+        'light-outline-variant': '#E4BEB9',
+        'light-inverse-surface': '#141115',
+        'light-inverse-on-surface': '#FFF8F0',
+        'light-inverse-primary': '#FFB4AB',
+        'dark-primary': '#FFB4AB',
+        'dark-on-primary': '#690005',
+        'dark-primary-container': '#B91C1C',
+        'dark-on-primary-container': '#FFCDC7',
+        'dark-secondary': '#FFB596',
+        'dark-on-secondary': '#581E00',
+        'dark-secondary-container': '#F4630F',
+        'dark-on-secondary-container': '#3C1100',
+        'dark-tertiary': '#FFB1C1',
+        'dark-on-tertiary': '#66002A',
+        'dark-tertiary-container': '#BB0053',
+        'dark-on-tertiary-container': '#FFCBD4',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#151216',
+        'dark-on-background': '#E8E0E6',
+        'dark-surface': '#151216',
+        'dark-surface-dim': '#151216',
+        'dark-surface-bright': '#3C383C',
+        'dark-surface-container-lowest': '#100D11',
+        'dark-surface-container-low': '#1E1A1F',
+        'dark-surface-container': '#221E23',
+        'dark-surface-container-high': '#2C292D',
+        'dark-surface-container-highest': '#373338',
+        'dark-on-surface': '#E8E0E6',
+        'dark-surface-variant': '#5B403D',
+        'dark-on-surface-variant': '#E4BEB9',
+        'dark-outline': '#AB8985',
+        'dark-outline-variant': '#5B403D',
+        'dark-inverse-surface': '#E8E0E6',
+        'dark-inverse-on-surface': '#332F34',
+        'dark-inverse-primary': '#B91C1C',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Ultra"', 'sans-serif'],
+        'headline': ['"Ultra"', 'sans-serif'],
+        'title': ['"Overpass"', 'sans-serif'],
+        'body': ['"Overpass"', 'sans-serif'],
+        'label': ['"Overpass"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['96px', { lineHeight: '96px', letterSpacing: '-2px', fontWeight: '400' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1px', fontWeight: '400' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&amp;family=Source+Code+Pro:wght@600&amp;family=Ultra&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    .hero-mesh {
+      background:
+        radial-gradient(circle at 15% 25%, rgba(255, 42, 122, 0.92) 0%, transparent 52%),
+        radial-gradient(circle at 82% 20%, rgba(255, 107, 26, 0.95) 0%, transparent 50%),
+        radial-gradient(circle at 52% 85%, rgba(244, 180, 26, 0.92) 0%, transparent 55%),
+        linear-gradient(135deg, #B91C1C 0%, #FF2A7A 45%, #FF6B1A 100%);
+    }
+    .offer-mesh-1 {
+      background: linear-gradient(135deg, #690005 0%, #8F003E 100%);
+    }
+    .offer-mesh-2 {
+      background: linear-gradient(135deg, #581E00 0%, #93000B 100%);
+    }
+    .wordmark-stroke {
+      text-shadow: 0 18px 45px rgba(20, 17, 21, 0.22);
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .float-slow {
+      animation: floatSlow 4.5s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-brand-pink selection:text-brand-cream">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- HERO + INTERACTIVE 3D ORDERING STAGE -->
+    <header class="hero-mesh relative overflow-hidden text-brand-cream">
+      <!-- Top Pill Navigation (yaas-energy inspired) -->
+      <nav aria-label="Primary Navigation" class="relative z-20 max-w-7xl mx-auto px-gutter-lg lg:px-page-margin pt-gutter-lg pb-gutter-md flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-2">
+          <a href="#stage-3d" class="inline-flex items-center gap-2 rounded-full bg-brand-black text-brand-cream px-5 py-2 shadow-md transition-transform duration-state-change ease-state-change hover:scale-105">
+            <span class="material-symbols-outlined text-title-md text-brand-gold" aria-hidden="true">view_in_ar</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">3D Platter</span>
+          </a>
+          <a href="#menu" class="inline-flex items-center rounded-full border border-brand-cream/35 bg-brand-black/65 text-brand-cream px-4 py-2 transition-colors duration-state-change ease-state-change hover:bg-brand-cream hover:text-brand-black">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Menu</span>
+          </a>
+          <a href="#offers" class="inline-flex items-center rounded-full border border-brand-cream/35 bg-brand-black/65 text-brand-cream px-4 py-2 transition-colors duration-state-change ease-state-change hover:bg-brand-cream hover:text-brand-black">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Specials</span>
+          </a>
+          <a href="#about" class="inline-flex items-center rounded-full border border-brand-cream/35 bg-brand-black/65 text-brand-cream px-4 py-2 transition-colors duration-state-change ease-state-change hover:bg-brand-cream hover:text-brand-black">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">About Us</span>
+          </a>
+          <a href="#contact" class="inline-flex items-center rounded-full border border-brand-cream/35 bg-brand-black/65 text-brand-cream px-4 py-2 transition-colors duration-state-change ease-state-change hover:bg-brand-cream hover:text-brand-black">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Contacts</span>
+          </a>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="openAuthModal(&#39;customer&#39;)" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center gap-1.5 rounded-full border border-brand-cream/35 bg-brand-black/65 text-brand-cream px-4 py-2 transition-colors duration-state-change ease-state-change hover:bg-brand-cream hover:text-brand-black">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Login / Register</span>
+          </button>
+
+          <button type="button" onclick="openAuthModal(&#39;owner&#39;)" class="inline-flex items-center gap-1.5 rounded-full border border-brand-cream/35 bg-brand-black/75 text-brand-cream px-4 py-2 transition-colors duration-state-change ease-state-change hover:bg-brand-black">
+            <span class="material-symbols-outlined text-title-md text-brand-gold" aria-hidden="true">admin_panel_settings</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Owner Portal</span>
+          </button>
+
+          <button type="button" onclick="openCartDrawer()" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-2 rounded-full bg-brand-black text-brand-cream px-5 py-2 shadow-lg transition-transform duration-state-change ease-state-change hover:scale-105">
+            <span class="material-symbols-outlined text-title-md text-brand-gold" aria-hidden="true">shopping_bag</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Cart (<span id="nav-cart-count" class="tabular-nums">2</span>)</span>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Oversized Expressive Wordmark + Interactive 3D Food Stage -->
+      <section id="stage-3d" class="relative max-w-7xl mx-auto px-gutter-lg lg:px-page-margin pt-gutter-md pb-section">
+        <!-- Giant Background Wordmark -->
+        <div class="text-center select-none pointer-events-none mb-2">
+          <p data-design-text-token="label-lg" class="inline-block rounded-full bg-brand-black/65 px-4 py-1 font-label text-label-lg uppercase tracking-widest text-brand-cream mb-2">
+            Saffron &amp; Steam • Indiranagar, Bengaluru
+          </p>
+          <h1 data-design-text-token="display-xl" class="font-display text-display-xl-mobile md:text-display-xl text-brand-cream wordmark-stroke tracking-tight">
+            TIFFIN
+          </h1>
+        </div>
+
+        <!-- 3D Interactive Stage Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center">
+          <!-- Left Column: Hero Copy & Quick CTAs -->
+          <div class="lg:col-span-4 rounded-xl bg-brand-black/60 border border-brand-cream/20 p-gutter-lg flex flex-col gap-gutter-md z-10">
+            <div class="inline-flex items-center gap-2 self-start rounded-full bg-brand-black/70 border border-brand-cream/25 px-4 py-1.5">
+              <span class="material-symbols-outlined text-label-lg text-brand-gold" aria-hidden="true">local_fire_department</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-brand-cream">Stone-ground batter • Fresh every 2 hrs</span>
+            </div>
+
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-brand-cream text-balance">
+              Fresh Taste, Every Single Day!
+            </h2>
+
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-brand-cream max-w-prose text-pretty">
+              Spin our 3D tiffin platter to inspect every crisp dosa, fluffy idli, and frothy filter coffee—customize your spice &amp; chutneys and order right inside the 3D object.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <a href="#menu" class="inline-flex items-center justify-center gap-2 rounded-full bg-brand-black text-brand-cream px-6 py-3 shadow-xl transition-transform duration-state-change ease-state-change hover:scale-105">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Explore Full Menu</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_downward</span>
+              </a>
+
+              <button type="button" onclick="openTrackerModal()" class="inline-flex items-center justify-center gap-2 rounded-full bg-brand-cream text-brand-black px-5 py-3 shadow-lg transition-transform duration-state-change ease-state-change hover:scale-105">
+                <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">receipt_long</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Track Live Order</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Center/Right Column: Interactive 3D WebGL Dish Stage + Embedded 3D Ordering HUD -->
+          <div class="lg:col-span-8 relative">
+            <div class="relative rounded-xl bg-brand-black/25 border border-brand-cream/30 shadow-2xl overflow-hidden p-gutter-md lg:p-gutter-lg">
+              <!-- Dish Switcher Pills Inside 3D Stage -->
+              <div class="relative z-20 flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Select 3D Dish">
+                  <button type="button" onclick="select3DDish(&#39;dosa&#39;)" id="tab-3d-dosa" class="dish-3d-tab rounded-full bg-brand-cream text-brand-black px-4 py-1.5 font-label text-label-lg shadow-sm transition-transform duration-state-change ease-state-change hover:scale-105">
+                    Masala Dosa
+                  </button>
+                  <button type="button" onclick="select3DDish(&#39;idli&#39;)" id="tab-3d-idli" class="dish-3d-tab rounded-full bg-brand-black/50 text-brand-cream border border-brand-cream/30 px-4 py-1.5 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-brand-cream hover:text-brand-black">
+                    Idli Sambar
+                  </button>
+                  <button type="button" onclick="select3DDish(&#39;vada&#39;)" id="tab-3d-vada" class="dish-3d-tab rounded-full bg-brand-black/50 text-brand-cream border border-brand-cream/30 px-4 py-1.5 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-brand-cream hover:text-brand-black">
+                    Medu Vada
+                  </button>
+                  <button type="button" onclick="select3DDish(&#39;coffee&#39;)" id="tab-3d-coffee" class="dish-3d-tab rounded-full bg-brand-black/50 text-brand-cream border border-brand-cream/30 px-4 py-1.5 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-brand-cream hover:text-brand-black">
+                    Filter Coffee
+                  </button>
+                </div>
+
+                <span class="inline-flex items-center gap-1.5 rounded-full bg-brand-black/60 text-brand-gold px-3 py-1 font-label text-label-sm">
+                  <span class="material-symbols-outlined text-label-lg" aria-hidden="true">360</span>
+                  Drag 3D Platter
+                </span>
+              </div>
+
+              <!-- 3D Viewport + Floating Order-Within-3D Card -->
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-center">
+                <!-- Three.js Canvas Container -->
+                <div class="md:col-span-7 relative min-h-80 h-80 rounded-lg bg-brand-black/20 flex items-center justify-center overflow-hidden">
+                  <canvas id="tiffin-3d-canvas" class="w-full h-full cursor-grab active:cursor-grabbing"></canvas>
+                  <!-- Fallback Visual if WebGL is unavailable -->
+                  <div id="tiffin-3d-fallback" class="hidden absolute inset-0 flex flex-col items-center justify-center p-4 text-center">
+                    <img id="fallback-3d-img" src="https://lh3.googleusercontent.com/aida/ALJJyrCD3pu8UI1SfLx23C84QmH-DOXRgBWENVbZPjBP0AQNvPmUhcQpneK1WlowinBW0o2z0K81NApPUbwVOgZAeD0JPkzNzUzA_z-1VSW33cxuPETCL6i30AZk7-C0nYitK0kgGMMXIsW1nmdvMxckPGfzmDs6ZBa0gfzerZyn5jDZHqDPIp_RM_g5sE1e9ZadwIt_-AiSW0k54iNl27Vv_JcAgiXyuN8LcObdSAzBl65BxTo1fHM" alt="3D Dish Preview" class="w-56 h-44 object-cover rounded-xl shadow-2xl float-slow border-2 border-brand-cream/40">
+                  </div>
+                  <!-- 3D Hotspot Callout Badge -->
+                  <div class="pointer-events-none absolute bottom-3 left-3 rounded-full bg-brand-black/75 text-brand-cream px-3 py-1 flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-brand-gold"></span>
+                    <span id="hud-3d-prep" data-design-text-token="label-sm" class="font-label text-label-sm">Served hot in 8 mins</span>
+                  </div>
+                </div>
+
+                <!-- Order-Within-3D Interactive Controls Card -->
+                <div class="md:col-span-5 bg-light-surface-container-lowest text-light-on-surface rounded-xl p-gutter-md shadow-2xl flex flex-col gap-3">
+                  <div class="flex items-start justify-between gap-2">
+                    <div>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary uppercase">Order Inside 3D</span>
+                      <h3 id="hud-3d-title" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Ghee Masala Dosa</h3>
+                    </div>
+                    <span id="hud-3d-price" data-design-text-token="headline-md" class="font-title text-headline-md text-light-primary tabular-nums">₹95</span>
+                  </div>
+
+                  <p id="hud-3d-desc" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                    Golden fermented crepe with spiced potato masala, coconut chutney &amp; hot sambar.
+                  </p>
+
+                  <!-- Spice Level Selector inside 3D Object -->
+                  <div class="flex flex-col gap-1.5">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Spice Level</span>
+                    <div class="grid grid-cols-3 gap-1.5">
+                      <button type="button" onclick="set3DSpice(&#39;Mild&#39;)" class="spice-btn rounded-full border border-light-outline-variant px-2 py-1 font-label text-label-sm text-light-on-surface hover:bg-light-surface-variant">Mild</button>
+                      <button type="button" onclick="set3DSpice(&#39;Medium&#39;)" class="spice-btn rounded-full bg-light-inverse-surface text-light-inverse-on-surface px-2 py-1 font-label text-label-sm">Medium</button>
+                      <button type="button" onclick="set3DSpice(&#39;Spicy&#39;)" class="spice-btn rounded-full border border-light-outline-variant px-2 py-1 font-label text-label-sm text-light-on-surface hover:bg-light-surface-variant">Guntur Hot</button>
+                    </div>
+                  </div>
+
+                  <!-- Add-ons inside 3D Object -->
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <button type="button" onclick="toggle3DAddon(&#39;Extra Ghee&#39;, 20, this)" class="addon-btn rounded-full border border-light-outline-variant px-3 py-1 font-label text-label-sm text-light-on-surface hover:bg-light-surface-variant">
+                      + Extra Ghee ₹20
+                    </button>
+                    <button type="button" onclick="toggle3DAddon(&#39;Podi Powder&#39;, 15, this)" class="addon-btn rounded-full border border-light-outline-variant px-3 py-1 font-label text-label-sm text-light-on-surface hover:bg-light-surface-variant">
+                      + Gunpowder ₹15
+                    </button>
+                  </div>
+
+                  <!-- Quantity & Add to Cart from 3D Object -->
+                  <div class="flex items-center justify-between gap-2 pt-2 border-t border-light-outline-variant">
+                    <div class="inline-flex items-center rounded-full border border-light-outline-variant bg-light-surface-container-low px-2 py-1 gap-3">
+                      <button type="button" onclick="step3DQty(-1)" aria-label="Decrease 3D dish quantity" class="w-7 h-7 rounded-full bg-light-surface-container-lowest text-light-on-surface flex items-center justify-center hover:bg-light-surface-variant">
+                        <span class="material-symbols-outlined text-label-lg" aria-hidden="true">remove</span>
+                      </button>
+                      <span id="hud-3d-qty" class="font-mono text-mono-md text-light-on-surface tabular-nums">1</span>
+                      <button type="button" onclick="step3DQty(1)" aria-label="Increase 3D dish quantity" class="w-7 h-7 rounded-full bg-light-surface-container-lowest text-light-on-surface flex items-center justify-center hover:bg-light-surface-variant">
+                        <span class="material-symbols-outlined text-label-lg" aria-hidden="true">add</span>
+                      </button>
+                    </div>
+
+                    <button type="button" onclick="add3DDishToCart()" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="flex-1 inline-flex items-center justify-center gap-1.5 rounded-full bg-light-primary text-light-on-primary px-4 py-2.5 shadow-md transition-transform duration-state-change ease-state-change hover:bg-brand-red active:scale-95">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_shopping_cart</span>
+                      <span id="hud-3d-cta" data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">Add • ₹95</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1">
+      <!-- B. POPULAR FOOD ITEMS -->
+      <section id="menu" class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-gutter-xl">
+          <div>
+            <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary uppercase mb-1">Fresh Off The Tawa</p>
+            <h2 data-design-text-token="display-lg" class="font-headline text-display-lg-mobile md:text-display-lg text-light-on-surface">
+              Popular Tiffins
+            </h2>
+          </div>
+
+          <!-- Category Filter Chips -->
+          <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter menu by category">
+            <button type="button" onclick="filterMenu(&#39;all&#39;, this)" class="menu-filter-btn rounded-full bg-light-inverse-surface text-light-inverse-on-surface px-4 py-1.5 font-label text-label-lg">All Items</button>
+            <button type="button" onclick="filterMenu(&#39;dosa&#39;, this)" class="menu-filter-btn rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface px-4 py-1.5 font-label text-label-lg hover:bg-light-surface-variant">Dosas</button>
+            <button type="button" onclick="filterMenu(&#39;steamed&#39;, this)" class="menu-filter-btn rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface px-4 py-1.5 font-label text-label-lg hover:bg-light-surface-variant">Idli &amp; Vada</button>
+            <button type="button" onclick="filterMenu(&#39;meals&#39;, this)" class="menu-filter-btn rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface px-4 py-1.5 font-label text-label-lg hover:bg-light-surface-variant">Meals &amp; Pongal</button>
+            <button type="button" onclick="filterMenu(&#39;drinks&#39;, this)" class="menu-filter-btn rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface px-4 py-1.5 font-label text-label-lg hover:bg-light-surface-variant">Tea &amp; Coffee</button>
+          </div>
+        </div>
+
+        <!-- 12 Product Cards Grid -->
+        <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-gutter-lg items-stretch">
+          <!-- Cards populated cleanly by JS from menuData so every card has real state & Cart integration -->
+        </div>
+      </section>
+
+      <!-- C. SPECIAL OFFERS -->
+      <section id="offers" class="bg-light-surface-container-low py-section border-y border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin">
+          <div class="mb-gutter-xl">
+            <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-secondary uppercase mb-1">Daily Deals &amp; Combos</p>
+            <h2 data-design-text-token="display-lg" class="font-headline text-display-lg-mobile md:text-display-lg text-light-on-surface">
+              Special Offers
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+            <!-- Today's Special -->
+            <article class="offer-mesh-1 text-brand-cream rounded-xl p-gutter-xl shadow-xl flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-2">
+                <span class="self-start rounded-full bg-brand-black/40 px-3 py-1 font-label text-label-sm text-brand-gold">Today&#39;s Special</span>
+                <h3 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg">Morning Tiffin Feast</h3>
+                <p data-design-text-token="body-lg" class="font-body text-body-lg text-brand-cream/90">
+                  2 Steamed Idlis + 1 Crispy Medu Vada + Mini Ghee Masala Dosa + Filter Coffee.
+                </p>
+              </div>
+              <div class="flex items-center justify-between gap-4 pt-4 border-t border-brand-cream/25">
+                <div class="flex items-baseline gap-2">
+                  <span class="font-headline text-headline-lg tabular-nums">₹149</span>
+                  <span class="font-mono text-mono-md line-through opacity-75 tabular-nums">₹195</span>
+                </div>
+                <button type="button" onclick="addOfferToCart(&#39;Morning Tiffin Feast&#39;, 149)" class="rounded-full bg-brand-cream text-brand-black px-5 py-2.5 font-label text-label-lg shadow-md transition-transform duration-state-change ease-state-change hover:scale-105">
+                  Add Combo
+                </button>
+              </div>
+            </article>
+
+            <!-- Family Combo -->
+            <article class="offer-mesh-2 text-brand-cream rounded-xl p-gutter-xl shadow-xl flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-2">
+                <span class="self-start rounded-full bg-brand-black/40 px-3 py-1 font-label text-label-sm text-brand-cream">Family Combo • Save 20%</span>
+                <h3 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg">Weekend Family Box</h3>
+                <p data-design-text-token="body-lg" class="font-body text-body-lg text-brand-cream/95">
+                  8 Idlis + 4 Vadas + 2 Masala Dosas + 2 Ven Pongal + 4 Filter Coffees packed hot.
+                </p>
+              </div>
+              <div class="flex items-center justify-between gap-4 pt-4 border-t border-brand-cream/25">
+                <div class="flex items-baseline gap-2">
+                  <span class="font-headline text-headline-lg tabular-nums">₹499</span>
+                  <span class="font-mono text-mono-md line-through opacity-75 tabular-nums">₹620</span>
+                </div>
+                <button type="button" onclick="addOfferToCart(&#39;Weekend Family Box&#39;, 499)" class="rounded-full bg-brand-black text-brand-cream px-5 py-2.5 font-label text-label-lg shadow-md transition-transform duration-state-change ease-state-change hover:scale-105">
+                  Add Family Box
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- D. ABOUT US -->
+      <section id="about" class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-6">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBp7XhHkhENSeY1z_3whkJu5P5QGyFpLDH4fr7wAaUcnxg2zMs302giP3LSzpIO6nnazDfY4HY2-rCjm1QsyMqqL4YgwHKqPdWjsTyxKkRSBDdv-mL_hp3dsWaeS_l8h8V_JnO7yc7qSGHdRaaKlpsv7nu-Xe8XVkHJNIVXCSbGaapIy045ywVsn_23ILQgSI9q_Zy3UIxYVteOyMoOMfKquTwk7HCOhNzxdlry1JVvAsvvCJnFdDBd1A" alt="Spotless modern Saffron and Steam tiffin kitchen" class="w-full h-96 object-cover rounded-xl shadow-xl border border-light-outline-variant">
+          </div>
+
+          <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+            <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary uppercase">Our Craft &amp; Hygiene</p>
+            <h2 data-design-text-token="display-lg" class="font-headline text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">
+              Stone-Ground Every Dawn
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+              At Saffron &amp; Steam, we ferment organic heirloom rice and urad dal in granite wet grinders at 4:00 AM daily. Every sambar pot simmers with farm-fresh drumsticks, roasted coriander, and pure A2 cow ghee—zero soda, zero preservatives.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md pt-2">
+              <div class="rounded-xl bg-light-surface-container-lowest p-gutter-md border border-light-outline-variant">
+                <span class="material-symbols-outlined text-headline-md text-light-primary mb-1" aria-hidden="true">verified</span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">100% RO &amp; Open Kitchen</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Food-grade steel vessels sanitized hourly.</p>
+              </div>
+              <div class="rounded-xl bg-light-surface-container-lowest p-gutter-md border border-light-outline-variant">
+                <span class="material-symbols-outlined text-headline-md text-light-secondary mb-1" aria-hidden="true">bolt</span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">15-Min Hot Dispatch</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Insulated eco-boxes keep dosas crisp.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- E. CONTACT SECTION -->
+      <section id="contact" class="bg-brand-black text-brand-cream py-section">
+        <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+            <p data-design-text-token="label-lg" class="font-label text-label-lg text-brand-gold uppercase">Visit or Order Direct</p>
+            <h2 data-design-text-token="display-lg" class="font-headline text-display-lg-mobile md:text-display-lg text-brand-cream">
+              Find Our Tiffin Counter
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-brand-cream/85 max-w-prose">
+              100 Feet Road, HAL 2nd Stage, Indiranagar, Bengaluru 560038. Open daily from 6:30 AM to 10:30 PM.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <a href="https://wa.me/919876543210?text=Hi%20Saffron%20%26%20Steam!%20I%20would%20like%20to%20place%20a%20tiffin%20order." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full bg-success text-on-success px-6 py-3 font-label text-label-lg shadow-lg transition-transform duration-state-change ease-state-change hover:scale-105">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+                Order on WhatsApp
+              </a>
+              <a href="tel:+919876543210" class="inline-flex items-center gap-2 rounded-full border border-brand-cream/35 text-brand-cream px-6 py-3 font-label text-label-lg hover:bg-brand-cream hover:text-brand-black transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
+                +91 98765 43210
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="rounded-xl bg-dark-surface-container p-gutter-xl border border-dark-outline-variant flex flex-col gap-4">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="title-lg" class="font-title text-title-lg text-brand-cream">Indiranagar Flagship</span>
+                <span class="rounded-full bg-success text-on-success px-3 py-1 font-label text-label-sm">Open Now</span>
+              </div>
+              <div class="grid grid-cols-2 gap-4 text-brand-cream/85 font-body text-body-md">
+                <div>
+                  <p class="font-label text-label-sm text-brand-gold uppercase">Morning Tiffin</p>
+                  <p class="tabular-nums">6:30 AM – 11:30 AM</p>
+                </div>
+                <div>
+                  <p class="font-label text-label-sm text-brand-gold uppercase">Meals &amp; Evening</p>
+                  <p class="tabular-nums">12:00 PM – 10:30 PM</p>
+                </div>
+              </div>
+              <div class="pt-3 border-t border-dark-outline-variant flex items-center justify-between">
+                <span class="font-body text-body-md text-brand-cream/80">Dine-in • Takeaway • Home Delivery</span>
+                <span class="font-mono text-mono-md text-brand-gold">4.9 ★ (2.4k)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-brand-black text-brand-cream/75 border-t border-dark-outline-variant py-gutter-lg">
+      <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin flex flex-wrap items-center justify-between gap-4 font-body text-body-md">
+        <span>© 2026 Saffron &amp; Steam Tiffin Centre. All rights reserved.</span>
+        <div class="flex items-center gap-4">
+          <button type="button" onclick="openAuthModal(&#39;customer&#39;)" class="hover:text-brand-cream">Customer Portal</button>
+          <button type="button" onclick="openAuthModal(&#39;owner&#39;)" class="hover:text-brand-cream">Owner Dashboard</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- SLIDE-OVER CART DRAWER (modal-drawer) -->
+  <dialog id="cart-drawer" data-component-id="modal-drawer" data-component-type="modal" data-component-variant="drawer" aria-labelledby="modal-drawer-01-title" class="rounded-l-xl bg-light-surface-container-lowest text-light-on-surface border-l border-light-outline-variant shadow-2xl p-gutter-lg max-w-md w-full ml-auto mr-0 my-0 min-h-[1024px] backdrop:bg-brand-black/60" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="flex flex-col min-h-[1024px] justify-between gap-4" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div>
+        <header class="flex items-center justify-between gap-4 pb-4 border-b border-light-outline-variant">
+          <h2 id="modal-drawer-01-title" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Your Tiffin Cart</h2>
+          <button type="button" onclick="document.getElementById(&#39;cart-drawer&#39;).close()" aria-label="Close dialog" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container text-light-on-surface hover:bg-light-surface-variant">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </header>
+
+        <div id="cart-items-list" class="py-4 flex flex-col gap-3"></div>
+      </div>
+
+      <div class="border-t border-light-outline-variant pt-4 flex flex-col gap-3">
+        <!-- Delivery Mode -->
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" id="mode-delivery" onclick="setDeliveryMode(&#39;delivery&#39;)" class="rounded-full bg-light-inverse-surface text-light-inverse-on-surface py-2 font-label text-label-lg">Home Delivery</button>
+          <button type="button" id="mode-pickup" onclick="setDeliveryMode(&#39;pickup&#39;)" class="rounded-full border border-light-outline-variant text-light-on-surface py-2 font-label text-label-lg">Self Pickup</button>
+        </div>
+
+        <input id="cart-address" type="text" value="12th Main, Indiranagar, Bengaluru" placeholder="Delivery address" class="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-low px-3 py-2 font-body text-body-md text-light-on-surface">
+
+        <div class="flex items-center justify-between font-title text-title-lg text-light-on-surface">
+          <span>Total Payable</span>
+          <span id="cart-total-amount" class="font-mono text-headline-md text-light-primary tabular-nums">₹175</span>
+        </div>
+
+        <button type="button" onclick="placeOrderFromCart()" class="w-full rounded-full bg-light-primary text-light-on-primary py-3 font-label text-label-lg shadow-lg hover:bg-brand-red">
+          Place Order &amp; Track Live
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- CUSTOMER / OWNER LOGIN MODAL (modal-standard) -->
+  <dialog id="auth-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="modal-standard-01-title" class="rounded-xl bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant shadow-2xl p-gutter-lg max-w-md w-full backdrop:bg-brand-black/60">
+    <header class="flex items-start justify-between gap-4 mb-4">
+      <div>
+        <h2 id="modal-standard-01-title" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Portal Sign In</h2>
+        <p id="auth-subtitle" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Customer &amp; Owner separate role access.</p>
+      </div>
+      <button type="button" onclick="document.getElementById(&#39;auth-modal&#39;).close()" aria-label="Close dialog" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container text-light-on-surface">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <div class="grid grid-cols-2 gap-2 mb-4">
+      <button type="button" id="auth-tab-customer" onclick="switchAuthRole(&#39;customer&#39;)" class="rounded-full bg-light-inverse-surface text-light-inverse-on-surface py-2 font-label text-label-lg">Customer</button>
+      <button type="button" id="auth-tab-owner" onclick="switchAuthRole(&#39;owner&#39;)" class="rounded-full border border-light-outline-variant text-light-on-surface py-2 font-label text-label-lg">Owner Admin</button>
+    </div>
+
+    <form onsubmit="event.preventDefault(); document.getElementById(&#39;auth-modal&#39;).close(); showToast(&#39;Signed in to &#39; + currentAuthRole + &#39; portal&#39;);" class="flex flex-col gap-3">
+      <input type="text" required placeholder="Mobile number or Email" class="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-low px-3 py-2 font-body text-body-md">
+      <input type="password" required placeholder="Password" class="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-low px-3 py-2 font-body text-body-md">
+      <button type="submit" class="w-full rounded-full bg-light-primary text-light-on-primary py-2.5 font-label text-label-lg hover:bg-brand-red">
+        Continue
+      </button>
+    </form>
+  </dialog>
+
+  <!-- LIVE ORDER TRACKER MODAL -->
+  <dialog id="tracker-modal" aria-labelledby="tracker-title" class="rounded-xl bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant shadow-2xl p-gutter-lg max-w-lg w-full backdrop:bg-brand-black/60">
+    <header class="flex items-start justify-between gap-4 mb-4">
+      <div>
+        <span class="font-mono text-mono-md text-light-primary" id="tracker-order-id">#SS-4092</span>
+        <h2 id="tracker-title" class="font-title text-title-lg text-light-on-surface">Live Order Progress</h2>
+      </div>
+      <button type="button" onclick="document.getElementById(&#39;tracker-modal&#39;).close()" aria-label="Close tracker" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container text-light-on-surface">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <ol class="flex flex-col gap-3 mb-6">
+      <li class="flex items-center gap-3"><span class="w-3 h-3 rounded-full bg-success"></span><span class="font-title text-title-md">1. Order Placed</span></li>
+      <li class="flex items-center gap-3"><span class="w-3 h-3 rounded-full bg-success"></span><span class="font-title text-title-md">2. Order Accepted by Kitchen</span></li>
+      <li class="flex items-center gap-3"><span class="w-3 h-3 rounded-full bg-brand-orange"></span><span class="font-title text-title-md text-light-primary">3. Food Preparing (Hot on Tawa)</span></li>
+      <li class="flex items-center gap-3 opacity-50"><span class="w-3 h-3 rounded-full bg-light-outline"></span><span class="font-body text-body-md">4. Ready for Pickup / Out for Delivery</span></li>
+      <li class="flex items-center gap-3 opacity-50"><span class="w-3 h-3 rounded-full bg-light-outline"></span><span class="font-body text-body-md">5. Delivered &amp; Completed</span></li>
+    </ol>
+
+    <div class="flex items-center justify-end gap-3">
+      <a id="whatsapp-share-link" href="https://wa.me/919876543210?text=Order%20%23SS-4092%20placed%20at%20Saffron%20%26%20Steam" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full bg-success text-on-success px-5 py-2.5 font-label text-label-lg">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+        Share on WhatsApp
+      </a>
+    </div>
+  </dialog>
+
+  <!-- TOAST FEEDBACK -->
+  <div id="toast-banner" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 rounded-full bg-brand-black text-brand-cream px-6 py-3 shadow-2xl font-label text-label-lg flex items-center gap-2">
+    <span class="material-symbols-outlined text-brand-gold text-title-md" aria-hidden="true">check_circle</span>
+    <span id="toast-text">Added to your tiffin cart</span>
+  </div>
+
+  <script data-stitch-original-script="c40cd4ff88df5a9c===../../images/idli_sambar.jpg|||a5a861b9a8528740===../../images/masala_dosa.jpg|||a5a861b9a8528740===../../images/masala_dosa.jpg|||da2106b757dc6b9e===../../images/mysore_bajji.jpg|||b2798c25fd3223ed===../../images/medu_vada.jpg|||bf0505d48cada08c===../../images/poori_masala.jpg|||48d27a2af672eb20===../../images/ven_pongal.jpg|||48d27a2af672eb20===../../images/ven_pongal.jpg|||bf0505d48cada08c===../../images/poori_masala.jpg|||bf0505d48cada08c===../../images/poori_masala.jpg|||30bc4ddfb47065d6===../../images/south_indian_meals.jpg|||7e8b3aa1d3aaa380===../../images/filter_coffee.jpg|||a5a861b9a8528740===../../images/masala_dosa.jpg|||c40cd4ff88df5a9c===../../images/idli_sambar.jpg|||b2798c25fd3223ed===../../images/medu_vada.jpg|||7e8b3aa1d3aaa380===../../images/filter_coffee.jpg">
+    // --- MENU DATA (12 items from brief) ---
+    const menuItems = [
+      { id: 'idli', name: 'Steamed Idli (3)', category: 'steamed', price: 60, img: 'https://lh3.googleusercontent.com/aida/ALJJyrA1AcirTBk_SrenMrc5gQEVtE4UGyTgnNeZ4JsI-fvFlnwceY9JXVdXKE3SUXQHg2iszCGJGPUD3JB-yRejYNfbT3b0I3fZ8e9Xu8O41hQwv6Unv7IlTCAxGT9o_jLEbUcEUC_JWPHbrYuHGx_iY15LrL0kbSy1OrzSD-gMa8fMgrrgFO-S6_ROZVOmE_2bTvdHyqmqYS6unuKWE_mmVoUPfm6dxZYiJzm3ibkTQ73FVUIKltE', desc: 'Fluffy fermented rice cakes with hot sambar & 2 chutneys.', available: true },
+      { id: 'plain-dosa', name: 'Plain Roast Dosa', category: 'dosa', price: 75, img: 'https://lh3.googleusercontent.com/aida/ALJJyrCD3pu8UI1SfLx23C84QmH-DOXRgBWENVbZPjBP0AQNvPmUhcQpneK1WlowinBW0o2z0K81NApPUbwVOgZAeD0JPkzNzUzA_z-1VSW33cxuPETCL6i30AZk7-C0nYitK0kgGMMXIsW1nmdvMxckPGfzmDs6ZBa0gfzerZyn5jDZHqDPIp_RM_g5sE1e9ZadwIt_-AiSW0k54iNl27Vv_JcAgiXyuN8LcObdSAzBl65BxTo1fHM', desc: 'Crisp golden crepe brushed with pure cow ghee.', available: true },
+      { id: 'masala-dosa', name: 'Ghee Masala Dosa', category: 'dosa', price: 95, img: 'https://lh3.googleusercontent.com/aida/ALJJyrCD3pu8UI1SfLx23C84QmH-DOXRgBWENVbZPjBP0AQNvPmUhcQpneK1WlowinBW0o2z0K81NApPUbwVOgZAeD0JPkzNzUzA_z-1VSW33cxuPETCL6i30AZk7-C0nYitK0kgGMMXIsW1nmdvMxckPGfzmDs6ZBa0gfzerZyn5jDZHqDPIp_RM_g5sE1e9ZadwIt_-AiSW0k54iNl27Vv_JcAgiXyuN8LcObdSAzBl65BxTo1fHM', desc: 'Signature crispy dosa stuffed with spiced potato masala.', available: true },
+      { id: 'mysore-bajji', name: 'Mysore Bajji (4)', category: 'steamed', price: 65, img: 'https://lh3.googleusercontent.com/aida/ALJJyrCm5acJXTKPQHBmZ1tF_Rvh5fUh4YPxwLlEHJiPbxeAvz-qrDvKpCQbJYVfFgwYGCCjhTdv18AlDDg9cZBa4rs4qxKUaqNuzpG4WVPdR6Ml6G1LkO1ybQTnYM05nZLe9DTKAFfbhoeXi2JOLC81jxgrm4dpy24_aAHeekrAOVJll6qIRvPqC4ICi8IseEtVf23OvXzqGZB4lrHnm-fCEm1uzw8TmoFhtTI3BnwD4bUOU7cT3AxL', desc: 'Golden crispy bonda fritters with mint & coconut chutney.', available: true },
+      { id: 'vada', name: 'Medu Vada (2)', category: 'steamed', price: 70, img: 'https://lh3.googleusercontent.com/aida/ALJJyrAg1Rj_BLfC42w6qatl24Uwxr3LGoL6hNez9CBN0gaA1EEKXdJH4bykwHG-iYWGqfUtY6GPFqIi7E6bSwmDHgjOFM8W4MZe8tHyqXd4tg1OYyuZJv0lKMbqCWL_PIdxSkESOWPd7Cz9-4paWy1D2gonkG9R9ZE9hgcd-bGTIZzTc4URbkDgcnzDlduCV64zsVSxIKzRIrYTgItmijPFw-CcDaYXHm6X6KrR0de_uYC2Sjs2', desc: 'Crunchy urad dal donuts studded with pepper & curry leaves.', available: true },
+      { id: 'puri', name: 'Puri & Bhaji', category: 'meals', price: 85, img: 'https://lh3.googleusercontent.com/aida/ALJJyrAO1rVlq3ilnO11x5JHPzfLf2xKVz_10mHB1v-3ke0z5pdhtkeucx5wb1aioTCOZ4JXCT9z9f13duHQqhUMWyvz_pT3oamuN9os-ba64JBAbkUKgRRqyw_qmvsNaeuXEqPEVVxYSNz5PazCrr9atihegUshF7rMtWtOIjEKV-6QyfNDYL5pVQwiMqZ2r4HZZubZ1Dmft81TAt_0Ykq7h9ij1ZDBfHsARs0moWQ3UVhSMSBuVy0', desc: 'Two puffed whole-wheat pooris with turmeric potato curry.', available: true },
+      { id: 'upma', name: 'Ghee Rava Upma', category: 'meals', price: 60, img: 'https://lh3.googleusercontent.com/aida/ALJJyrCAkfo9FAR8CINGvmVqQKj3evGUk8Pvwzjup0VMrCC256vKtUz8SF6yUqlyTzDBSegoJ5Mjtw2W6s1odL8yG4kWe-xjNDXTH1m4k5SSpQzaAdaVOQRFDxvSIe3Hnw028_5gDs9obaY98BLi6Qg2ptrqgz6brnAcy9e8r8Wy6MBDGHh7-C8T_V297ku7oeHuCWyxzQSoa7AWlRPebR8LDGg-eiP1blcCIBX0ULswlmgq_GcR', desc: 'Roasted semolina tempered with mustard, cashews & ginger.', available: true },
+      { id: 'pongal', name: 'Ven Pongal', category: 'meals', price: 80, img: 'https://lh3.googleusercontent.com/aida/ALJJyrCAkfo9FAR8CINGvmVqQKj3evGUk8Pvwzjup0VMrCC256vKtUz8SF6yUqlyTzDBSegoJ5Mjtw2W6s1odL8yG4kWe-xjNDXTH1m4k5SSpQzaAdaVOQRFDxvSIe3Hnw028_5gDs9obaY98BLi6Qg2ptrqgz6brnAcy9e8r8Wy6MBDGHh7-C8T_V297ku7oeHuCWyxzQSoa7AWlRPebR8LDGg-eiP1blcCIBX0ULswlmgq_GcR', desc: 'Creamy rice-lentil pongal topped with roasted cashews & ghee.', available: true },
+      { id: 'poori', name: 'Chola Poori', category: 'meals', price: 110, img: 'https://lh3.googleusercontent.com/aida/ALJJyrAO1rVlq3ilnO11x5JHPzfLf2xKVz_10mHB1v-3ke0z5pdhtkeucx5wb1aioTCOZ4JXCT9z9f13duHQqhUMWyvz_pT3oamuN9os-ba64JBAbkUKgRRqyw_qmvsNaeuXEqPEVVxYSNz5PazCrr9atihegUshF7rMtWtOIjEKV-6QyfNDYL5pVQwiMqZ2r4HZZubZ1Dmft81TAt_0Ykq7h9ij1ZDBfHsARs0moWQ3UVhSMSBuVy0', desc: 'Jumbo golden poori paired with spiced chickpea masala.', available: true },
+      { id: 'chapati', name: 'Wheat Chapati (2)', category: 'meals', price: 75, img: 'https://lh3.googleusercontent.com/aida/ALJJyrAO1rVlq3ilnO11x5JHPzfLf2xKVz_10mHB1v-3ke0z5pdhtkeucx5wb1aioTCOZ4JXCT9z9f13duHQqhUMWyvz_pT3oamuN9os-ba64JBAbkUKgRRqyw_qmvsNaeuXEqPEVVxYSNz5PazCrr9atihegUshF7rMtWtOIjEKV-6QyfNDYL5pVQwiMqZ2r4HZZubZ1Dmft81TAt_0Ykq7h9ij1ZDBfHsARs0moWQ3UVhSMSBuVy0', desc: 'Soft phulkas served with vegetable kurma & dal.', available: true },
+      { id: 'meals', name: 'South Indian Meals', category: 'meals', price: 160, img: 'https://lh3.googleusercontent.com/aida/ALJJyrBpzb48GFk7Wg_KioqIhzPDXlhsS4zgVOXPuV3VAFhjNlwuq1peIiYLhC1gCrppPx1ZCSRUk6cpOXvAK_5U3wk_mj0MuwyZMDB4Tt6s3jx91v5r-AyzwX3NVWU3-cVjK7wPTj6e_S0tOQunXNEw8rAuMmjxK29yGA6ChHECpXUXP5MRz1EhI2r2jpoj_vqEmBsCeI_JGXReIXDKxTTmGPrCLqNPIoh4kNuvrEERGZDjnIk8onZljlbJoz1D', desc: 'Complete banana-leaf thali with rice, sambar, rasam & curd.', available: true },
+      { id: 'coffee', name: 'Filter Coffee', category: 'drinks', price: 40, img: 'https://lh3.googleusercontent.com/aida/ALJJyrCUb4G8cSnT3smqHAtx4yScpZ-pwlxQ9OgTqcDS4bs_pczofnbbueon8AL1UYVfEl99FBs_B51F1SmvsIrVfAIj0UepxrXjH-vRBsAwlp8gxyQTN_vTpFfRx3oF9n8E1GvaPNTyXQpCWhY6fUGOHaDeW-fG-lzOPuZ-rEAukqpWqKOum0G9mCkpJyeRPkARGHefBpaLOmDWtktRIndB7SMp2foMTKXL1a5fiEtlUWipXvExJpetew', desc: 'Frothed Chikmagalur brass-tumbler coffee or masala chai.', available: true }
+    ];
+
+    const itemQuantities = {};
+    menuItems.forEach(item => itemQuantities[item.id] = 1);
+
+    let cart = [
+      { name: 'Ghee Masala Dosa (Medium)', price: 95, qty: 1 },
+      { name: 'Ven Pongal', price: 80, qty: 1 }
+    ];
+
+    function renderMenu(filterCat) {
+      const grid = document.getElementById('menu-grid');
+      const list = filterCat === 'all' ? menuItems : menuItems.filter(m => m.category === filterCat);
+      grid.innerHTML = list.map(item => `
+        <article
+          data-component-id="card-action"
+          data-component-type="card"
+          data-component-variant="action"
+          class="bg-light-surface-container-lowest rounded-xl p-gutter-md border border-light-outline-variant shadow-sm hover:shadow-xl transition-shadow duration-state-change ease-state-change flex flex-col justify-between gap-3 h-full"
+        >
+          <div class="flex flex-col gap-3">
+            <div class="relative overflow-hidden rounded-lg h-44 bg-light-surface-container">
+              <img src="${item.img}" alt="${item.name}" class="w-full h-full object-cover">
+            </div>
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">${item.name}</h3>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-success">Available</span>
+              </div>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">₹${item.price}</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">${item.desc}</p>
+          </div>
+
+          <footer class="flex items-center justify-between gap-2 pt-3 border-t border-light-outline-variant">
+            <div class="inline-flex items-center rounded-full border border-light-outline-variant px-2 py-0.5 gap-2">
+              <button type="button" onclick="stepCardQty('${item.id}', -1)" aria-label="Decrease ${item.name}" class="w-6 h-6 rounded-full flex items-center justify-center hover:bg-light-surface-variant">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">remove</span>
+              </button>
+              <span id="qty-${item.id}" class="font-mono text-mono-md tabular-nums">${itemQuantities[item.id]}</span>
+              <button type="button" onclick="stepCardQty('${item.id}', 1)" aria-label="Increase ${item.name}" class="w-6 h-6 rounded-full flex items-center justify-center hover:bg-light-surface-variant">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">add</span>
+              </button>
+            </div>
+
+            <button type="button" onclick="addMenuToCart('${item.id}')" class="inline-flex items-center justify-center rounded-full bg-light-primary text-light-on-primary px-4 py-2 font-label text-label-lg hover:bg-brand-red transition-colors duration-state-change ease-state-change">
+              Add to Cart
+            </button>
+          </footer>
+        </article>
+      `).join('');
+    }
+
+    function filterMenu(cat, btn) {
+      document.querySelectorAll('.menu-filter-btn').forEach(b => {
+        b.className = 'menu-filter-btn rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface px-4 py-1.5 font-label text-label-lg hover:bg-light-surface-variant';
+      });
+      btn.className = 'menu-filter-btn rounded-full bg-light-inverse-surface text-light-inverse-on-surface px-4 py-1.5 font-label text-label-lg';
+      renderMenu(cat);
+    }
+
+    function stepCardQty(id, delta) {
+      itemQuantities[id] = Math.max(1, itemQuantities[id] + delta);
+      const el = document.getElementById('qty-' + id);
+      if (el) el.textContent = itemQuantities[id];
+    }
+
+    function addMenuToCart(id) {
+      const item = menuItems.find(m => m.id === id);
+      const qty = itemQuantities[id];
+      cart.push({ name: item.name, price: item.price, qty });
+      updateCartUI();
+      showToast(`Added ${qty} × ${item.name}`);
+    }
+
+    function addOfferToCart(name, price) {
+      cart.push({ name, price, qty: 1 });
+      updateCartUI();
+      showToast(`Added ${name} combo`);
+    }
+
+    // --- 3D STAGE DATA & ORDERING ---
+    const dishes3D = {
+      dosa: {
+        title: 'Ghee Masala Dosa',
+        price: 95,
+        prep: 'Served crisp in 8 mins',
+        desc: 'Golden fermented crepe with spiced potato masala, coconut chutney & hot sambar.',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrCD3pu8UI1SfLx23C84QmH-DOXRgBWENVbZPjBP0AQNvPmUhcQpneK1WlowinBW0o2z0K81NApPUbwVOgZAeD0JPkzNzUzA_z-1VSW33cxuPETCL6i30AZk7-C0nYitK0kgGMMXIsW1nmdvMxckPGfzmDs6ZBa0gfzerZyn5jDZHqDPIp_RM_g5sE1e9ZadwIt_-AiSW0k54iNl27Vv_JcAgiXyuN8LcObdSAzBl65BxTo1fHM'
+      },
+      idli: {
+        title: 'Steamed Idli Sambar',
+        price: 60,
+        prep: 'Steamed fresh in 5 mins',
+        desc: 'Three cloud-soft idlis on a banana leaf with piping hot sambar & 2 chutneys.',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrA1AcirTBk_SrenMrc5gQEVtE4UGyTgnNeZ4JsI-fvFlnwceY9JXVdXKE3SUXQHg2iszCGJGPUD3JB-yRejYNfbT3b0I3fZ8e9Xu8O41hQwv6Unv7IlTCAxGT9o_jLEbUcEUC_JWPHbrYuHGx_iY15LrL0kbSy1OrzSD-gMa8fMgrrgFO-S6_ROZVOmE_2bTvdHyqmqYS6unuKWE_mmVoUPfm6dxZYiJzm3ibkTQ73FVUIKltE'
+      },
+      vada: {
+        title: 'Crispy Medu Vada',
+        price: 70,
+        prep: 'Fried to order in 6 mins',
+        desc: 'Golden crunchy urad dal vadas with black pepper, curry leaves & coconut chutney.',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrAg1Rj_BLfC42w6qatl24Uwxr3LGoL6hNez9CBN0gaA1EEKXdJH4bykwHG-iYWGqfUtY6GPFqIi7E6bSwmDHgjOFM8W4MZe8tHyqXd4tg1OYyuZJv0lKMbqCWL_PIdxSkESOWPd7Cz9-4paWy1D2gonkG9R9ZE9hgcd-bGTIZzTc4URbkDgcnzDlduCV64zsVSxIKzRIrYTgItmijPFw-CcDaYXHm6X6KrR0de_uYC2Sjs2'
+      },
+      coffee: {
+        title: 'Brass Filter Coffee',
+        price: 40,
+        prep: 'Brewed fresh in 3 mins',
+        desc: 'Chikmagalur peaberry decoction frothed in traditional brass davara tumbler.',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrCUb4G8cSnT3smqHAtx4yScpZ-pwlxQ9OgTqcDS4bs_pczofnbbueon8AL1UYVfEl99FBs_B51F1SmvsIrVfAIj0UepxrXjH-vRBsAwlp8gxyQTN_vTpFfRx3oF9n8E1GvaPNTyXQpCWhY6fUGOHaDeW-fG-lzOPuZ-rEAukqpWqKOum0G9mCkpJyeRPkARGHefBpaLOmDWtktRIndB7SMp2foMTKXL1a5fiEtlUWipXvExJpetew'
+      }
+    };
+
+    let active3DKey = 'dosa';
+    let active3DQty = 1;
+    let active3DSpice = 'Medium';
+    let active3DAddons = [];
+
+    function select3DDish(key) {
+      active3DKey = key;
+      active3DQty = 1;
+      active3DAddons = [];
+      document.querySelectorAll('.addon-btn').forEach(b => {
+        b.classList.remove('bg-light-inverse-surface', 'text-light-inverse-on-surface');
+      });
+      document.querySelectorAll('.dish-3d-tab').forEach(t => {
+        t.className = 'dish-3d-tab rounded-full bg-brand-black/50 text-brand-cream border border-brand-cream/30 px-4 py-1.5 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-brand-cream hover:text-brand-black';
+      });
+      const activeTab = document.getElementById('tab-3d-' + key);
+      if (activeTab) {
+        activeTab.className = 'dish-3d-tab rounded-full bg-brand-cream text-brand-black px-4 py-1.5 font-label text-label-lg shadow-sm';
+      }
+      update3DHud();
+      if (window.switchThreeDish) window.switchThreeDish(key);
+    }
+
+    function set3DSpice(level) {
+      active3DSpice = level;
+      document.querySelectorAll('.spice-btn').forEach(b => {
+        if (b.textContent.includes(level) || (level === 'Spicy' && b.textContent.includes('Guntur'))) {
+          b.className = 'spice-btn rounded-full bg-light-inverse-surface text-light-inverse-on-surface px-2 py-1 font-label text-label-sm';
+        } else {
+          b.className = 'spice-btn rounded-full border border-light-outline-variant px-2 py-1 font-label text-label-sm text-light-on-surface hover:bg-light-surface-variant';
+        }
+      });
+    }
+
+    function toggle3DAddon(name, price, btn) {
+      const idx = active3DAddons.findIndex(a => a.name === name);
+      if (idx >= 0) {
+        active3DAddons.splice(idx, 1);
+        btn.classList.remove('bg-light-inverse-surface', 'text-light-inverse-on-surface');
+      } else {
+        active3DAddons.push({ name, price });
+        btn.classList.add('bg-light-inverse-surface', 'text-light-inverse-on-surface');
+      }
+      update3DHud();
+    }
+
+    function step3DQty(delta) {
+      active3DQty = Math.max(1, active3DQty + delta);
+      update3DHud();
+    }
+
+    function update3DHud() {
+      const d = dishes3D[active3DKey];
+      const addonsTotal = active3DAddons.reduce((s, a) => s + a.price, 0);
+      const unitPrice = d.price + addonsTotal;
+      const total = unitPrice * active3DQty;
+      document.getElementById('hud-3d-title').textContent = d.title;
+      document.getElementById('hud-3d-price').textContent = '₹' + unitPrice;
+      document.getElementById('hud-3d-desc').textContent = d.desc;
+      document.getElementById('hud-3d-prep').textContent = d.prep;
+      document.getElementById('hud-3d-qty').textContent = active3DQty;
+      document.getElementById('hud-3d-cta').textContent = 'Add • ₹' + total;
+      document.getElementById('fallback-3d-img').src = d.img;
+    }
+
+    function add3DDishToCart() {
+      const d = dishes3D[active3DKey];
+      const addonsTotal = active3DAddons.reduce((s, a) => s + a.price, 0);
+      const addonLabel = active3DAddons.length ? ', ' + active3DAddons.map(a => a.name).join(' + ') : '';
+      const fullName = `${d.title} (${active3DSpice}${addonLabel})`;
+      cart.push({ name: fullName, price: d.price + addonsTotal, qty: active3DQty });
+      updateCartUI();
+      showToast(`Ordered from 3D Stage: ${active3DQty} × ${d.title}`);
+    }
+
+    // --- CART & MODALS ---
+    function updateCartUI() {
+      const count = cart.reduce((s, i) => s + i.qty, 0);
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      document.getElementById('nav-cart-count').textContent = count;
+      document.getElementById('cart-total-amount').textContent = '₹' + total;
+      document.getElementById('cart-items-list').innerHTML = cart.map((item, idx) => `
+        <div class="flex items-center justify-between gap-3 rounded-lg bg-light-surface-container-low p-3 border border-light-outline-variant">
+          <div>
+            <p class="font-title text-title-md text-light-on-surface">${item.name}</p>
+            <p class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">${item.qty} × ₹${item.price}</p>
+          </div>
+          <button type="button" onclick="removeCartItem(${idx})" aria-label="Remove item" class="text-light-error hover:opacity-75">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function removeCartItem(idx) {
+      cart.splice(idx, 1);
+      updateCartUI();
+    }
+
+    function openCartDrawer() {
+      updateCartUI();
+      document.getElementById('cart-drawer').showModal();
+    }
+
+    function setDeliveryMode(mode) {
+      const delBtn = document.getElementById('mode-delivery');
+      const pickBtn = document.getElementById('mode-pickup');
+      const addr = document.getElementById('cart-address');
+      if (mode === 'delivery') {
+        delBtn.className = 'rounded-full bg-light-inverse-surface text-light-inverse-on-surface py-2 font-label text-label-lg';
+        pickBtn.className = 'rounded-full border border-light-outline-variant text-light-on-surface py-2 font-label text-label-lg';
+        addr.classList.remove('hidden');
+      } else {
+        pickBtn.className = 'rounded-full bg-light-inverse-surface text-light-inverse-on-surface py-2 font-label text-label-lg';
+        delBtn.className = 'rounded-full border border-light-outline-variant text-light-on-surface py-2 font-label text-label-lg';
+        addr.classList.add('hidden');
+      }
+    }
+
+    function placeOrderFromCart() {
+      document.getElementById('cart-drawer').close();
+      const orderNum = '#SS-' + Math.floor(1000 + Math.random() * 9000);
+      document.getElementById('tracker-order-id').textContent = orderNum;
+      document.getElementById('tracker-modal').showModal();
+    }
+
+    let currentAuthRole = 'customer';
+    function openAuthModal(role) {
+      switchAuthRole(role);
+      document.getElementById('auth-modal').showModal();
+    }
+
+    function switchAuthRole(role) {
+      currentAuthRole = role;
+      const cBtn = document.getElementById('auth-tab-customer');
+      const oBtn = document.getElementById('auth-tab-owner');
+      const sub = document.getElementById('auth-subtitle');
+      if (role === 'customer') {
+        cBtn.className = 'rounded-full bg-light-inverse-surface text-light-inverse-on-surface py-2 font-label text-label-lg';
+        oBtn.className = 'rounded-full border border-light-outline-variant text-light-on-surface py-2 font-label text-label-lg';
+        sub.textContent = 'Access your saved addresses, past orders & live tracker.';
+      } else {
+        oBtn.className = 'rounded-full bg-light-inverse-surface text-light-inverse-on-surface py-2 font-label text-label-lg';
+        cBtn.className = 'rounded-full border border-light-outline-variant text-light-on-surface py-2 font-label text-label-lg';
+        sub.textContent = 'Authorized Owner & Kitchen Admin Dashboard access.';
+      }
+    }
+
+    function openTrackerModal() {
+      document.getElementById('tracker-modal').showModal();
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast-banner');
+      document.getElementById('toast-text').textContent = msg;
+      el.classList.remove('hidden');
+      setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    // --- THREE.JS INTERACTIVE 3D TIFFIN PLATTER ---
+    (function init3DStage() {
+      const canvas = document.getElementById('tiffin-3d-canvas');
+      const fallback = document.getElementById('tiffin-3d-fallback');
+      if (typeof THREE === 'undefined') {
+        fallback.classList.remove('hidden');
+        return;
+      }
+      try {
+        const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        const rect = canvas.parentElement.getBoundingClientRect();
+        renderer.setSize(rect.width || 480, rect.height || 320, false);
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(42, (rect.width || 480) / (rect.height || 320), 0.1, 100);
+        camera.position.set(0, 2.3, 4.4);
+        camera.lookAt(0, 0.2, 0);
+
+        const ambient = new THREE.AmbientLight(0xfff8f0, 1.15);
+        scene.add(ambient);
+        const keyLight = new THREE.DirectionalLight(0xffedd5, 1.8);
+        keyLight.position.set(4, 6, 4);
+        scene.add(keyLight);
+        const rimLight = new THREE.DirectionalLight(0xff2a7a, 1.1);
+        rimLight.position.set(-4, 3, -3);
+        scene.add(rimLight);
+
+        const platterGroup = new THREE.Group();
+        scene.add(platterGroup);
+
+        // Gleaming Stainless Steel Thali Plate
+        const plateMat = new THREE.MeshStandardMaterial({ color: 0xe5e7eb, metalness: 0.78, roughness: 0.22 });
+        const plateBase = new THREE.Mesh(new THREE.CylinderGeometry(1.75, 1.55, 0.1, 48), plateMat);
+        platterGroup.add(plateBase);
+        const plateRim = new THREE.Mesh(new THREE.TorusGeometry(1.75, 0.055, 16, 48), plateMat);
+        plateRim.rotation.x = Math.PI / 2;
+        plateRim.position.y = 0.05;
+        platterGroup.add(plateRim);
+
+        // Banana Leaf Liner
+        const leafMat = new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.45 });
+        const leaf = new THREE.Mesh(new THREE.CylinderGeometry(1.45, 1.45, 0.02, 36), leafMat);
+        leaf.position.y = 0.06;
+        platterGroup.add(leaf);
+
+        // Dish Container
+        const dishGroup = new THREE.Group();
+        platterGroup.add(dishGroup);
+
+        function addChutneyKatoris() {
+          const brassMat = new THREE.MeshStandardMaterial({ color: 0xf4b41a, metalness: 0.7, roughness: 0.25 });
+          const sambarMat = new THREE.MeshStandardMaterial({ color: 0xea580c, roughness: 0.3 });
+          const chutneyMat = new THREE.MeshStandardMaterial({ color: 0xfff8f0, roughness: 0.4 });
+          [
+            { x: -0.95, z: -0.55, fill: sambarMat },
+            { x: 0.95, z: -0.55, fill: chutneyMat }
+          ].forEach(k => {
+            const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.24, 0.26, 24), brassMat);
+            cup.position.set(k.x, 0.2, k.z);
+            dishGroup.add(cup);
+            const liquid = new THREE.Mesh(new THREE.CylinderGeometry(0.29, 0.29, 0.04, 24), k.fill);
+            liquid.position.set(k.x, 0.32, k.z);
+            dishGroup.add(liquid);
+          });
+        }
+
+        function buildDish(type) {
+          while (dishGroup.children.length) dishGroup.remove(dishGroup.children[0]);
+          if (type === 'dosa') {
+            addChutneyKatoris();
+            const dosaMat = new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.48 });
+            const cone = new THREE.Mesh(new THREE.ConeGeometry(0.55, 2.1, 32, 1, false), dosaMat);
+            cone.rotation.z = Math.PI / 2;
+            cone.rotation.y = 0.25;
+            cone.position.set(0, 0.42, 0.35);
+            dishGroup.add(cone);
+          } else if (type === 'idli') {
+            addChutneyKatoris();
+            const idliMat = new THREE.MeshStandardMaterial({ color: 0xfffdf8, roughness: 0.65 });
+            [[-0.48, 0.35], [0.48, 0.35], [0, -0.1]].forEach(([x, z]) => {
+              const idli = new THREE.Mesh(new THREE.SphereGeometry(0.42, 24, 16), idliMat);
+              idli.scale.set(1, 0.48, 1);
+              idli.position.set(x, 0.26, z);
+              dishGroup.add(idli);
+            });
+          } else if (type === 'vada') {
+            addChutneyKatoris();
+            const vadaMat = new THREE.MeshStandardMaterial({ color: 0xb45309, roughness: 0.55 });
+            [[-0.45, 0.32], [0.45, 0.32]].forEach(([x, z]) => {
+              const vada = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.14, 16, 32), vadaMat);
+              vada.rotation.x = Math.PI / 2;
+              vada.position.set(x, 0.22, z);
+              dishGroup.add(vada);
+            });
+          } else if (type === 'coffee') {
+            const brassMat = new THREE.MeshStandardMaterial({ color: 0xf4b41a, metalness: 0.8, roughness: 0.2 });
+            const foamMat = new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.5 });
+            const davara = new THREE.Mesh(new THREE.CylinderGeometry(0.68, 0.52, 0.32, 32), brassMat);
+            davara.position.set(0, 0.22, 0);
+            dishGroup.add(davara);
+            const tumbler = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.36, 0.95, 32), brassMat);
+            tumbler.position.set(0, 0.65, 0);
+            dishGroup.add(tumbler);
+            const foam = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.08, 32), foamMat);
+            foam.position.set(0, 1.12, 0);
+            dishGroup.add(foam);
+          }
+        }
+
+        buildDish('dosa');
+        window.switchThreeDish = buildDish;
+
+        // Pointer drag rotation
+        let isDragging = false;
+        let prevX = 0;
+        let targetRotY = 0;
+        canvas.addEventListener('pointerdown', e => { isDragging = true; prevX = e.clientX; });
+        window.addEventListener('pointerup', () => { isDragging = false; });
+        window.addEventListener('pointermove', e => {
+          if (!isDragging) return;
+          targetRotY += (e.clientX - prevX) * 0.012;
+          prevX = e.clientX;
+        });
+
+        function animate() {
+          requestAnimationFrame(animate);
+          if (!isDragging) targetRotY += 0.006;
+          platterGroup.rotation.y += (targetRotY - platterGroup.rotation.y) * 0.1;
+          renderer.render(scene, camera);
+        }
+        animate();
+      } catch (err) {
+        fallback.classList.remove('hidden');
+      }
+    })();
+
+    // Initialize menu & cart
+    renderMenu('all');
+    updateCartUI();
+  </script>
+
+
+</body></html>
