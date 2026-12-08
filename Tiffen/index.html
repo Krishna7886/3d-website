@@ -1696,6 +1696,22 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           existing.unshift(newOrder);
           localStorage.setItem("dakshin_craft_orders", JSON.stringify(existing));
           localStorage.setItem("dakshin_craft_customer_session", JSON.stringify({ name, phone }));
+          fetch("https://krishna7886.app.n8n.cloud/webhook/tiffen-order", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+            name, phone, orderType, address, landmark,
+            preferredTime: time, notes,
+            items: newOrder.items, subtotal, delivery, total
+          })
+      })
+        .then(r => r.json())
+        .then(res => {
+        document.getElementById("confirmed-order-id").textContent =
+        `Order ID: ${res.order_id} • Total: Rs. ${res.total}`;
+  })
+  .catch(() => alert("Sorry, your order could not be sent. Please call us."));
+
         } catch (e) { /* Ignore storage errors */ }
 
         cart = [];
