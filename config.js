@@ -23,6 +23,13 @@ window.TIFFIN_CONFIG = {
     freeDeliveryAbove: 0 // Set > 0 (e.g., 300) to offer free delivery above an order amount
   },
 
+  googleSheets: {
+    spreadsheetId: "1klyu-iix7I-0Q5KKAkAGe1zPD6aQ75YGk4FFIdGa8RE",
+    spreadsheetUrl: "https://docs.google.com/spreadsheets/d/1klyu-iix7I-0Q5KKAkAGe1zPD6aQ75YGk4FFIdGa8RE/edit",
+    // Optional: Paste your deployed Google Apps Script Web App URL (from google-apps-script/Code.gs) for live 2-way cloud sync
+    webAppUrl: ""
+  },
+
   categories: [
     "All",
     "Idli",

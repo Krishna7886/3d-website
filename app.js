@@ -10,6 +10,9 @@
 
   const STORAGE_CART_KEY = "dakshin_tiffin_cart_v1";
   const STORAGE_CFG_KEY = "dakshin_tiffin_owner_preview_v1";
+  const STORAGE_ORDERS_KEY = "dakshin_tiffin_orders_v1";
+  const STORAGE_CUSTOMER_KEY = "dakshin_tiffin_customer_session_v1";
+  const STORAGE_OWNER_KEY = "dakshin_tiffin_owner_session_v1";
 
   // Deep clone default config so owner preview can reset cleanly
   const DEFAULT_CONFIG = JSON.parse(JSON.stringify(window.TIFFIN_CONFIG));
@@ -516,6 +519,7 @@
   const cartBackdrop = document.getElementById("cart-backdrop");
   const checkoutBackdrop = document.getElementById("checkout-modal-backdrop");
   const lightboxBackdrop = document.getElementById("lightbox-backdrop");
+  const customerBackdrop = document.getElementById("customer-portal-backdrop");
   const ownerBackdrop = document.getElementById("owner-modal-backdrop");
 
   function openMobileNav() {
@@ -557,6 +561,16 @@
       return;
     }
     closeCartDrawer();
+    // Auto-fill signed-in customer details if available
+    const cust = loadCustomerSession();
+    if (cust) {
+      const nEl = document.getElementById("cust-name");
+      const pEl = document.getElementById("cust-phone");
+      const aEl = document.getElementById("cust-address");
+      if (nEl && !nEl.value.trim()) nEl.value = cust.name || "";
+      if (pEl && !pEl.value.trim()) pEl.value = cust.phone || "";
+      if (aEl && !aEl.value.trim() && cust.address) aEl.value = cust.address;
+    }
     showCheckoutStep(1);
     updateCheckoutMiniSummary();
     checkoutBackdrop.hidden = false;
@@ -613,6 +627,7 @@
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Escape") return;
     if (!lightboxBackdrop.hidden) closeLightbox();
+    else if (customerBackdrop && !customerBackdrop.hidden) closeCustomerPortal();
     else if (!ownerBackdrop.hidden) closeOwnerModal();
     else if (!checkoutBackdrop.hidden) closeCheckoutModal();
     else if (cartDrawer.classList.contains("open")) closeCartDrawer();
@@ -783,6 +798,183 @@
     showCheckoutStep(2);
   });
 
+  // =========================================================================
+  // 7B. GOOGLE SHEETS SYNC & ORDERS STORE
+  // =========================================================================
+  const DEFAULT_ORDERS = [
+    {
+      id: "SDT-1042",
+      createdAt: "2026-12-17 08:15",
+      customerName: "Ananya R.",
+      phone: "9876501234",
+      orderType: "Home Delivery",
+      address: "18 Luz Church Road, Malleswaram",
+      landmark: "Near Temple Gate",
+      preferredTime: "As soon as possible (25-35 mins)",
+      items: "Masala Dosa x 2, Madras Filter Coffee x 2",
+      subtotal: 170,
+      delivery: 20,
+      total: 190,
+      status: "On the Way",
+      instructions: "Extra coconut chutney"
+    },
+    {
+      id: "SDT-1041",
+      createdAt: "2026-12-17 07:50",
+      customerName: "Vikram K.",
+      phone: "9840112233",
+      orderType: "Home Delivery",
+      address: "7 Temple Road, Bengaluru",
+      landmark: "Opp. Park",
+      preferredTime: "Morning (7:30 AM - 9:00 AM)",
+      items: "Family Breakfast Feast x 1",
+      subtotal: 225,
+      delivery: 20,
+      total: 245,
+      status: "Delivered",
+      instructions: "Less spicy sambar"
+    },
+    {
+      id: "SDT-1040",
+      createdAt: "2026-12-17 07:25",
+      customerName: "Sneha P.",
+      phone: "9940223344",
+      orderType: "Takeaway",
+      address: "Counter Pickup",
+      landmark: "-",
+      preferredTime: "As soon as possible (25-35 mins)",
+      items: "Ghee Ven Pongal x 1, Medu Vada (2 Pcs) x 1",
+      subtotal: 85,
+      delivery: 0,
+      total: 85,
+      status: "Ordered",
+      instructions: "None"
+    }
+  ];
+
+  const syncChannel = typeof BroadcastChannel === "function" ? new BroadcastChannel("dakshin_tiffin_sync") : null;
+  if (syncChannel) {
+    syncChannel.addEventListener("message", () => {
+      applyRestaurantBindings();
+      renderCustomerOrders();
+      renderOwnerOrdersTable();
+    });
+  }
+
+  function loadOrdersStore() {
+    try {
+      const raw = localStorage.getItem(STORAGE_ORDERS_KEY);
+      if (!raw) {
+        localStorage.setItem(STORAGE_ORDERS_KEY, JSON.stringify(DEFAULT_ORDERS));
+        return JSON.parse(JSON.stringify(DEFAULT_ORDERS));
+      }
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) && parsed.length ? parsed : JSON.parse(JSON.stringify(DEFAULT_ORDERS));
+    } catch (_) {
+      return JSON.parse(JSON.stringify(DEFAULT_ORDERS));
+    }
+  }
+
+  function saveOrdersStore(orders) {
+    try {
+      localStorage.setItem(STORAGE_ORDERS_KEY, JSON.stringify(orders));
+      if (syncChannel) syncChannel.postMessage({ type: "orders_updated" });
+    } catch (_) {
+      // ignore storage quota
+    }
+  }
+
+  function getSheetWebAppUrl() {
+    return (appConfig.googleSheets && appConfig.googleSheets.webAppUrl ? appConfig.googleSheets.webAppUrl : "").trim();
+  }
+
+  async function syncFromGoogleSheet(silent) {
+    const url = getSheetWebAppUrl();
+    if (!url) return false;
+    try {
+      const res = await fetch(`${url}${url.includes("?") ? "&" : "?"}action=getAll`);
+      const data = await res.json();
+      if (!data || !data.ok) return false;
+      if (Array.isArray(data.orders) && data.orders.length) {
+        saveOrdersStore(data.orders);
+      }
+      if (data.prices || data.availability) {
+        let changed = false;
+        [...appConfig.menuItems, ...appConfig.combos].forEach((entry) => {
+          if (data.prices && typeof data.prices[entry.id] === "number" && data.prices[entry.id] > 0) {
+            if ("price" in entry) entry.price = data.prices[entry.id];
+            if ("offerPrice" in entry) entry.offerPrice = data.prices[entry.id];
+            changed = true;
+          }
+          if (data.availability && typeof data.availability[entry.id] === "boolean" && "available" in entry) {
+            entry.available = data.availability[entry.id];
+            changed = true;
+          }
+        });
+        if (changed) {
+          localStorage.setItem(STORAGE_CFG_KEY, JSON.stringify(appConfig));
+          applyRestaurantBindings();
+          syncAllCartUI();
+        }
+      }
+      renderCustomerOrders();
+      renderOwnerOrdersTable();
+      if (!silent) showToast("Synced live data from Google Sheets.");
+      return true;
+    } catch (_) {
+      if (!silent) showToast("Could not reach Apps Script Web App URL — using local sync.");
+      return false;
+    }
+  }
+
+  async function postToGoogleSheet(payload) {
+    const url = getSheetWebAppUrl();
+    if (!url) return false;
+    try {
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      return !!(data && data.ok);
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function createAndRecordOrder(details) {
+    const totals = calculateTotals(details.orderType);
+    const now = new Date();
+    const pad = (n) => String(n).padStart(2, "0");
+    const createdAt = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+    const itemsText = state.cart.map((item) => `${item.name} x ${item.qty}`).join(", ");
+    const order = {
+      id: `SDT-${Math.floor(1000 + Math.random() * 9000)}`,
+      createdAt,
+      customerName: details.name,
+      phone: sanitizeDigits(details.phone) || details.phone,
+      orderType: details.orderType,
+      address: details.orderType === "Takeaway" ? "Counter Pickup" : details.address,
+      landmark: details.landmark || "-",
+      preferredTime: details.preferredTime,
+      items: itemsText,
+      subtotal: totals.subtotal,
+      delivery: totals.deliveryCharge,
+      total: totals.grandTotal,
+      status: "Ordered",
+      instructions: details.instructions || "None"
+    };
+
+    const orders = loadOrdersStore();
+    orders.unshift(order);
+    saveOrdersStore(orders);
+    postToGoogleSheet({ action: "createOrder", order });
+    renderCustomerOrders();
+    renderOwnerOrdersTable();
+    return order;
+  }
+
   document.getElementById("checkout-close-btn").addEventListener("click", closeCheckoutModal);
   checkoutBackdrop.addEventListener("click", (e) => {
     if (e.target === checkoutBackdrop) closeCheckoutModal();
@@ -793,15 +985,19 @@
   });
   document.getElementById("review-edit-details-btn").addEventListener("click", () => showCheckoutStep(1));
 
-  document.getElementById("copy-order-msg-btn").addEventListener("click", async () => {
-    const text = document.getElementById("whatsapp-message-preview").textContent;
-    try {
-      await navigator.clipboard.writeText(text);
-      showToast("Order message copied!");
-    } catch (_) {
-      showToast("Copy failed — please select and copy manually.");
-    }
-  });
+  const submitSheetBtn = document.getElementById("submit-sheet-order-btn");
+  if (submitSheetBtn) {
+    submitSheetBtn.addEventListener("click", () => {
+      if (!state.currentOrderDetails || state.cart.length === 0) return;
+      const order = createAndRecordOrder(state.currentOrderDetails);
+      const statusMsg = document.getElementById("post-order-status-msg");
+      if (statusMsg) {
+        statusMsg.innerHTML = `Order <strong>${escapeHtml(order.id)}</strong> recorded (${escapeHtml(order.status)})! Track its status in the <strong>Customer Portal</strong>.`;
+      }
+      document.getElementById("post-wa-actions").hidden = false;
+      showToast(`Order ${order.id} saved!`);
+    });
+  }
 
   document.getElementById("confirm-whatsapp-btn").addEventListener("click", () => {
     const waDigits = getValidWhatsAppNumber();
@@ -809,12 +1005,26 @@
       showToast("WhatsApp number missing in restaurant config.");
       return;
     }
+    if (state.currentOrderDetails && state.cart.length > 0) {
+      const order = createAndRecordOrder(state.currentOrderDetails);
+      const statusMsg = document.getElementById("post-order-status-msg");
+      if (statusMsg) {
+        statusMsg.innerHTML = `Order <strong>${escapeHtml(order.id)}</strong> saved &amp; WhatsApp opened! Tap <strong>Send</strong> in WhatsApp to confirm.`;
+      }
+    }
     const msg = document.getElementById("whatsapp-message-preview").textContent;
     const url = `https://wa.me/${waDigits}?text=${encodeURIComponent(msg)}`;
     window.open(url, "_blank", "noopener,noreferrer");
-    // Preserve cart on return and remind user to press Send in WhatsApp
     document.getElementById("post-wa-actions").hidden = false;
   });
+
+  const postTrackerBtn = document.getElementById("post-open-tracker-btn");
+  if (postTrackerBtn) {
+    postTrackerBtn.addEventListener("click", () => {
+      closeCheckoutModal();
+      openCustomerPortal();
+    });
+  }
 
   document.getElementById("clear-cart-after-order-btn").addEventListener("click", () => {
     state.cart = [];
@@ -869,32 +1079,272 @@
   });
 
   // =========================================================================
-  // 9. OWNER LOCAL PREVIEW & CONFIG.JS EXPORTER
+  // 9A. CUSTOMER LOGIN & LIVE ORDER TRACKER PORTAL
   // =========================================================================
-  function openOwnerModal() {
+  function loadCustomerSession() {
+    try {
+      const raw = localStorage.getItem(STORAGE_CUSTOMER_KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function saveCustomerSession(session) {
+    try {
+      if (session) localStorage.setItem(STORAGE_CUSTOMER_KEY, JSON.stringify(session));
+      else localStorage.removeItem(STORAGE_CUSTOMER_KEY);
+    } catch (_) {
+      // ignore
+    }
+    syncHeaderPortalBadges();
+  }
+
+  function getStatusClass(status) {
+    const s = String(status || "Ordered").toLowerCase().replace(/\s+/g, "");
+    if (s === "preparing") return "status-preparing";
+    if (s === "ontheway") return "status-ontheway";
+    if (s === "delivered") return "status-delivered";
+    if (s === "cancelled") return "status-cancelled";
+    return "status-ordered";
+  }
+
+  function renderCustomerOrders() {
+    const listEl = document.getElementById("customer-orders-list");
+    if (!listEl) return;
+    const cust = loadCustomerSession();
+    const showAll = document.getElementById("customer-show-all-toggle")?.checked;
+    const allOrders = loadOrdersStore();
+    const custDigits = cust ? sanitizeDigits(cust.phone) : "";
+
+    const orders = showAll || !custDigits
+      ? allOrders
+      : allOrders.filter((o) => sanitizeDigits(o.phone) === custDigits || o.phone === cust.phone);
+
+    if (!orders.length) {
+      listEl.innerHTML = `<div class="empty-state"><p>No orders found for <strong>${escapeHtml(cust?.phone || "your account")}</strong> yet. Place an order from the menu or toggle "Show all store demo orders".</p></div>`;
+      return;
+    }
+
+    listEl.innerHTML = orders.map((o) => `
+      <div class="portal-order-card">
+        <div class="portal-order-top">
+          <span class="portal-order-id">${escapeHtml(o.id)} &bull; ${escapeHtml(o.createdAt)}</span>
+          <span class="status-badge ${getStatusClass(o.status)}">${escapeHtml(o.status)}</span>
+        </div>
+        <div><strong>${escapeHtml(o.items)}</strong></div>
+        <div style="font-size:0.8rem;color:var(--muted);">
+          ${escapeHtml(o.orderType)} &bull; ${escapeHtml(o.address)} &bull; <strong style="color:var(--yellow);">Rs. ${o.total}</strong>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  function syncCustomerPortalView() {
+    const cust = loadCustomerSession();
+    const form = document.getElementById("customer-login-form");
+    const dash = document.getElementById("customer-dashboard-view");
+    if (!form || !dash) return;
+
+    if (cust) {
+      form.hidden = true;
+      dash.hidden = false;
+      setText("customer-welcome-name", `Welcome, ${cust.name}`);
+      setText("customer-welcome-phone", cust.phone + (cust.address ? ` • ${cust.address}` : ""));
+      renderCustomerOrders();
+    } else {
+      form.hidden = false;
+      dash.hidden = true;
+    }
+  }
+
+  function openCustomerPortal() {
+    closeMobileNav();
+    syncCustomerPortalView();
+    if (customerBackdrop) {
+      customerBackdrop.hidden = false;
+      document.body.classList.add("modal-open");
+    }
+  }
+
+  function closeCustomerPortal() {
+    if (customerBackdrop) customerBackdrop.hidden = true;
+    document.body.classList.remove("modal-open");
+  }
+
+  // =========================================================================
+  // 9B. OWNER / STAFF LOGIN, GOOGLE SHEETS ORDERS & PRICE STUDIO
+  // =========================================================================
+  function isOwnerLoggedIn() {
+    try {
+      return localStorage.getItem(STORAGE_OWNER_KEY) === "1";
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function setOwnerLoggedIn(flag) {
+    try {
+      if (flag) localStorage.setItem(STORAGE_OWNER_KEY, "1");
+      else localStorage.removeItem(STORAGE_OWNER_KEY);
+    } catch (_) {
+      // ignore
+    }
+    syncHeaderPortalBadges();
+  }
+
+  function renderOwnerOrdersTable() {
+    const tbody = document.getElementById("owner-orders-tbody");
+    if (!tbody) return;
+    const orders = loadOrdersStore();
+
+    setText("kpi-total-orders", String(orders.length));
+    setText("kpi-pending-orders", String(orders.filter((o) => o.status === "Ordered" || o.status === "Preparing").length));
+    setText("kpi-transit-orders", String(orders.filter((o) => o.status === "On the Way").length));
+    setText("kpi-delivered-orders", String(orders.filter((o) => o.status === "Delivered").length));
+    const totalRev = orders.reduce((sum, o) => sum + (Number(o.total) || 0), 0);
+    setText("kpi-total-revenue", `Rs. ${totalRev}`);
+
+    const q = (document.getElementById("owner-order-search")?.value || "").trim().toLowerCase();
+    const st = document.getElementById("owner-status-filter")?.value || "All";
+
+    const filtered = orders.filter((o) => {
+      const okSt = st === "All" || o.status === st;
+      const okQ = !q || [o.id, o.customerName, o.phone, o.items, o.address].some((v) => String(v || "").toLowerCase().includes(q));
+      return okSt && okQ;
+    });
+
+    if (!filtered.length) {
+      tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:18px;">No orders match current filters.</td></tr>`;
+      return;
+    }
+
+    const statuses = ["Ordered", "Preparing", "On the Way", "Delivered", "Cancelled"];
+    tbody.innerHTML = filtered.map((o) => `
+      <tr>
+        <td style="color:var(--yellow);font-family:monospace;white-space:nowrap;">${escapeHtml(o.id)}</td>
+        <td style="white-space:nowrap;color:var(--muted);">${escapeHtml(o.createdAt)}</td>
+        <td><strong>${escapeHtml(o.customerName)}</strong></td>
+        <td style="white-space:nowrap;">${escapeHtml(o.phone)}</td>
+        <td><small>${escapeHtml(o.orderType)}</small><br/><span style="color:var(--muted);">${escapeHtml(o.address)}</span></td>
+        <td>${escapeHtml(o.items)}</td>
+        <td style="white-space:nowrap;color:var(--yellow);font-weight:700;">Rs. ${o.total}</td>
+        <td>
+          <select class="owner-status-select" data-order-status-id="${escapeHtml(o.id)}" aria-label="Status for ${escapeHtml(o.id)}">
+            ${statuses.map((s) => `<option value="${s}" ${o.status === s ? "selected" : ""}>${s}</option>`).join("")}
+          </select>
+        </td>
+      </tr>
+    `).join("");
+
+    tbody.querySelectorAll("[data-order-status-id]").forEach((sel) => {
+      sel.addEventListener("change", async () => {
+        const orderId = sel.dataset.orderStatusId;
+        const newStatus = sel.value;
+        const list = loadOrdersStore();
+        const item = list.find((o) => o.id === orderId);
+        if (item) {
+          item.status = newStatus;
+          saveOrdersStore(list);
+          renderOwnerOrdersTable();
+          renderCustomerOrders();
+          postToGoogleSheet({ action: "updateStatus", orderId, status: newStatus });
+          showToast(`${orderId} updated to ${newStatus}`);
+        }
+      });
+    });
+  }
+
+  function renderOwnerPriceEditor() {
+    const list = document.getElementById("owner-menu-editor");
+    if (!list) return;
+    list.innerHTML = "";
+
+    appConfig.menuItems.forEach((item, idx) => {
+      const row = document.createElement("div");
+      row.className = "owner-item-row";
+      row.innerHTML = `
+        <span><strong>${escapeHtml(item.name)}</strong><br/><small style="color:var(--muted);">${escapeHtml(item.category)}</small></span>
+        <input type="number" min="1" step="1" value="${item.price}" data-owner-price="${idx}" aria-label="Price for ${escapeHtml(item.name)}" />
+        <label style="display:flex;align-items:center;gap:5px;font-size:0.78rem;cursor:pointer;">
+          <input type="checkbox" ${item.available !== false ? "checked" : ""} data-owner-avail="${idx}" />
+          Avail
+        </label>
+      `;
+      list.appendChild(row);
+    });
+
+    appConfig.combos.forEach((combo, cIdx) => {
+      const row = document.createElement("div");
+      row.className = "owner-item-row";
+      row.innerHTML = `
+        <span><strong>${escapeHtml(combo.name)}</strong><br/><small style="color:var(--yellow);">Combo Offer</small></span>
+        <input type="number" min="1" step="1" value="${combo.offerPrice}" data-owner-combo-price="${cIdx}" aria-label="Offer price for ${escapeHtml(combo.name)}" />
+        <button type="button" class="btn btn-outline btn-sm" data-save-single-combo="${cIdx}">Save</button>
+      `;
+      list.appendChild(row);
+    });
+
+    list.querySelectorAll("[data-owner-price], [data-owner-avail]").forEach((el) => {
+      el.addEventListener("change", () => {
+        collectOwnerFormIntoConfig();
+        localStorage.setItem(STORAGE_CFG_KEY, JSON.stringify(appConfig));
+        applyRestaurantBindings();
+        syncAllCartUI();
+        const idx = Number(el.dataset.ownerPrice ?? el.dataset.ownerAvail);
+        const item = appConfig.menuItems[idx];
+        if (item) {
+          postToGoogleSheet({ action: "updatePrice", itemId: item.id, price: item.price, available: item.available !== false });
+          showToast(`Updated ${item.name} -> Rs. ${item.price}`);
+        }
+      });
+    });
+
+    list.querySelectorAll("[data-save-single-combo]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const cIdx = Number(btn.dataset.saveSingleCombo);
+        const inp = list.querySelector(`[data-owner-combo-price="${cIdx}"]`);
+        const val = Math.max(1, Math.round(Number(inp.value) || 1));
+        if (appConfig.combos[cIdx]) {
+          appConfig.combos[cIdx].offerPrice = val;
+          localStorage.setItem(STORAGE_CFG_KEY, JSON.stringify(appConfig));
+          applyRestaurantBindings();
+          syncAllCartUI();
+          postToGoogleSheet({ action: "updatePrice", itemId: appConfig.combos[cIdx].id, price: val, available: true });
+          showToast(`Updated ${appConfig.combos[cIdx].name} -> Rs. ${val}`);
+        }
+      });
+    });
+  }
+
+  function populateOwnerStoreInputs() {
     const r = appConfig.restaurant;
     document.getElementById("cfg-name").value = r.name;
     document.getElementById("cfg-whatsapp").value = r.whatsappNumber;
     document.getElementById("cfg-hours").value = r.openingHours;
     document.getElementById("cfg-delivery").value = r.deliveryCharge;
     document.getElementById("cfg-address").value = r.address;
+    const gsInput = document.getElementById("cfg-gsheet-webapp");
+    if (gsInput) gsInput.value = getSheetWebAppUrl();
+  }
 
-    const list = document.getElementById("owner-menu-editor");
-    list.innerHTML = "";
-    appConfig.menuItems.forEach((item, idx) => {
-      const row = document.createElement("div");
-      row.className = "owner-item-row";
-      row.innerHTML = `
-        <span><strong>${escapeHtml(item.name)}</strong></span>
-        <input type="number" min="1" step="1" value="${item.price}" data-owner-price="${idx}" aria-label="Price for ${escapeHtml(item.name)}" />
-        <label style="display:flex;align-items:center;gap:5px;font-size:0.8rem;cursor:pointer;">
-          <input type="checkbox" ${item.available !== false ? "checked" : ""} data-owner-avail="${idx}" />
-          Available
-        </label>
-      `;
-      list.appendChild(row);
-    });
+  function syncOwnerPortalView() {
+    const logged = isOwnerLoggedIn();
+    const form = document.getElementById("owner-login-form");
+    const dash = document.getElementById("owner-dashboard-view");
+    if (!form || !dash) return;
+    form.hidden = logged;
+    dash.hidden = !logged;
+    if (logged) {
+      populateOwnerStoreInputs();
+      renderOwnerOrdersTable();
+      renderOwnerPriceEditor();
+    }
+  }
 
+  function openOwnerModal() {
+    closeMobileNav();
+    syncOwnerPortalView();
     ownerBackdrop.hidden = false;
     document.body.classList.add("modal-open");
   }
@@ -910,6 +1360,11 @@
     appConfig.restaurant.openingHours = document.getElementById("cfg-hours").value.trim() || DEFAULT_CONFIG.restaurant.openingHours;
     appConfig.restaurant.deliveryCharge = Math.max(0, Math.round(Number(document.getElementById("cfg-delivery").value) || 0));
     appConfig.restaurant.address = document.getElementById("cfg-address").value.trim() || DEFAULT_CONFIG.restaurant.address;
+    const gsInput = document.getElementById("cfg-gsheet-webapp");
+    if (gsInput) {
+      if (!appConfig.googleSheets) appConfig.googleSheets = {};
+      appConfig.googleSheets.webAppUrl = gsInput.value.trim();
+    }
 
     document.querySelectorAll("[data-owner-price]").forEach((input) => {
       const idx = Number(input.dataset.ownerPrice);
@@ -920,43 +1375,175 @@
       const idx = Number(cb.dataset.ownerAvail);
       if (appConfig.menuItems[idx]) appConfig.menuItems[idx].available = cb.checked;
     });
+    document.querySelectorAll("[data-owner-combo-price]").forEach((input) => {
+      const cIdx = Number(input.dataset.ownerComboPrice);
+      const val = Math.max(1, Math.round(Number(input.value) || 1));
+      if (appConfig.combos[cIdx]) appConfig.combos[cIdx].offerPrice = val;
+    });
   }
 
-  document.getElementById("open-owner-config-btn").addEventListener("click", openOwnerModal);
-  document.getElementById("owner-close-btn").addEventListener("click", closeOwnerModal);
-  ownerBackdrop.addEventListener("click", (e) => {
-    if (e.target === ownerBackdrop) closeOwnerModal();
-  });
+  function syncHeaderPortalBadges() {
+    const cust = loadCustomerSession();
+    const custLabel = document.getElementById("header-customer-label");
+    if (custLabel) custLabel.textContent = cust ? cust.name.split(" ")[0] : "Customer";
 
-  document.getElementById("owner-save-preview-btn").addEventListener("click", () => {
-    collectOwnerFormIntoConfig();
-    localStorage.setItem(STORAGE_CFG_KEY, JSON.stringify(appConfig));
-    applyRestaurantBindings();
-    syncAllCartUI();
-    closeOwnerModal();
-    showToast("Preview settings applied in this browser.");
-  });
+    const ownerLabel = document.getElementById("header-owner-label");
+    if (ownerLabel) ownerLabel.textContent = isOwnerLoggedIn() ? "Owner ✓" : "Owner";
+  }
 
-  document.getElementById("owner-reset-btn").addEventListener("click", () => {
-    localStorage.removeItem(STORAGE_CFG_KEY);
-    appConfig = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
-    applyRestaurantBindings();
-    syncAllCartUI();
-    closeOwnerModal();
-    showToast("Reset to default config.js values.");
-  });
+  function initPortals() {
+    syncHeaderPortalBadges();
 
-  document.getElementById("owner-download-btn").addEventListener("click", () => {
-    collectOwnerFormIntoConfig();
-    const fileContent = `window.TIFFIN_CONFIG = ${JSON.stringify(appConfig, null, 2)};\n`;
-    const blob = new Blob([fileContent], { type: "application/javascript" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = "config.js";
-    a.click();
-    URL.revokeObjectURL(a.href);
-    showToast("Downloaded updated config.js");
-  });
+    // Portal open triggers
+    ["open-customer-portal-btn", "mobile-customer-portal-btn", "footer-customer-portal-btn"].forEach((id) => {
+      document.getElementById(id)?.addEventListener("click", openCustomerPortal);
+    });
+    ["open-owner-portal-btn", "mobile-owner-portal-btn", "open-owner-config-btn"].forEach((id) => {
+      document.getElementById(id)?.addEventListener("click", openOwnerModal);
+    });
+
+    document.getElementById("customer-portal-close-btn")?.addEventListener("click", closeCustomerPortal);
+    customerBackdrop?.addEventListener("click", (e) => {
+      if (e.target === customerBackdrop) closeCustomerPortal();
+    });
+
+    document.getElementById("customer-demo-fill-btn")?.addEventListener("click", () => {
+      document.getElementById("cust-login-name").value = "Ananya R.";
+      document.getElementById("cust-login-phone").value = "9876501234";
+      document.getElementById("cust-login-pass").value = "1234";
+      document.getElementById("cust-login-addr").value = "18 Luz Church Road, Malleswaram";
+    });
+
+    document.getElementById("customer-login-form")?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("cust-login-name").value.trim();
+      const phone = document.getElementById("cust-login-phone").value.trim();
+      const pass = document.getElementById("cust-login-pass").value.trim();
+      const address = document.getElementById("cust-login-addr").value.trim();
+      const err = document.getElementById("customer-login-error");
+
+      if (name.length < 2 || phone.length < 4 || pass.length < 3) {
+        err.textContent = "Please enter your name, mobile/email, and passcode (min 3 characters).";
+        return;
+      }
+      err.textContent = "";
+      saveCustomerSession({ name, phone, address });
+      syncCustomerPortalView();
+      showToast(`Signed in as ${name}`);
+    });
+
+    document.getElementById("customer-logout-btn")?.addEventListener("click", () => {
+      saveCustomerSession(null);
+      syncCustomerPortalView();
+      showToast("Signed out from Customer Portal.");
+    });
+
+    document.getElementById("customer-refresh-orders-btn")?.addEventListener("click", async () => {
+      await syncFromGoogleSheet(false);
+      renderCustomerOrders();
+    });
+    document.getElementById("customer-show-all-toggle")?.addEventListener("change", renderCustomerOrders);
+
+    // Owner login & dashboard controls
+    document.getElementById("owner-close-btn")?.addEventListener("click", closeOwnerModal);
+    ownerBackdrop?.addEventListener("click", (e) => {
+      if (e.target === ownerBackdrop) closeOwnerModal();
+    });
+
+    document.getElementById("owner-demo-fill-btn")?.addEventListener("click", () => {
+      document.getElementById("owner-login-id").value = "owner@sridakshin.in";
+      document.getElementById("owner-login-pass").value = "admin123";
+    });
+
+    document.getElementById("owner-login-form")?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const id = document.getElementById("owner-login-id").value.trim().toLowerCase();
+      const pass = document.getElementById("owner-login-pass").value.trim();
+      const err = document.getElementById("owner-login-error");
+      if ((id === "owner@sridakshin.in" || id === "owner") && pass === "admin123") {
+        err.textContent = "";
+        setOwnerLoggedIn(true);
+        syncOwnerPortalView();
+        syncFromGoogleSheet(true);
+        showToast("Signed in to Owner Studio.");
+      } else {
+        err.textContent = "Invalid Owner credentials. Use owner@sridakshin.in / admin123.";
+      }
+    });
+
+    document.getElementById("owner-logout-btn")?.addEventListener("click", () => {
+      setOwnerLoggedIn(false);
+      syncOwnerPortalView();
+      showToast("Signed out from Owner Studio.");
+    });
+
+    document.querySelectorAll("[data-owner-tab]").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const target = tab.dataset.ownerTab;
+        document.querySelectorAll("[data-owner-tab]").forEach((t) => t.classList.toggle("active", t === tab));
+        ["orders", "prices", "sheets"].forEach((name) => {
+          const panel = document.getElementById(`owner-panel-${name}`);
+          if (panel) panel.hidden = name !== target;
+        });
+      });
+    });
+
+    document.getElementById("owner-order-search")?.addEventListener("input", renderOwnerOrdersTable);
+    document.getElementById("owner-status-filter")?.addEventListener("change", renderOwnerOrdersTable);
+    document.getElementById("owner-sync-orders-btn")?.addEventListener("click", () => syncFromGoogleSheet(false));
+
+    document.getElementById("owner-export-csv-btn")?.addEventListener("click", () => {
+      const orders = loadOrdersStore();
+      const header = ["Order ID", "Timestamp", "Customer Name", "Phone", "Order Type", "Address", "Landmark", "Preferred Time", "Items", "Subtotal", "Delivery", "Grand Total", "Status", "Instructions"];
+      const esc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+      const rows = [header.map(esc).join(",")].concat(
+        orders.map((o) => [o.id, o.createdAt, o.customerName, o.phone, o.orderType, o.address, o.landmark, o.preferredTime, o.items, o.subtotal, o.delivery, o.total, o.status, o.instructions].map(esc).join(","))
+      );
+      const blob = new Blob([rows.join("\n")], { type: "text/csv" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "sri-dakshin-orders.csv";
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast("Exported orders CSV.");
+    });
+
+    document.getElementById("cfg-save-webapp-btn")?.addEventListener("click", async () => {
+      collectOwnerFormIntoConfig();
+      localStorage.setItem(STORAGE_CFG_KEY, JSON.stringify(appConfig));
+      const ok = await syncFromGoogleSheet(false);
+      if (!ok && !getSheetWebAppUrl()) showToast("Web App URL cleared — using local sheet sync.");
+    });
+
+    document.getElementById("owner-save-preview-btn")?.addEventListener("click", () => {
+      collectOwnerFormIntoConfig();
+      localStorage.setItem(STORAGE_CFG_KEY, JSON.stringify(appConfig));
+      applyRestaurantBindings();
+      syncAllCartUI();
+      showToast("Store settings & prices saved.");
+    });
+
+    document.getElementById("owner-reset-btn")?.addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_CFG_KEY);
+      appConfig = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+      applyRestaurantBindings();
+      syncAllCartUI();
+      syncOwnerPortalView();
+      showToast("Reset to default config.js values.");
+    });
+
+    document.getElementById("owner-download-btn")?.addEventListener("click", () => {
+      collectOwnerFormIntoConfig();
+      const fileContent = `window.TIFFIN_CONFIG = ${JSON.stringify(appConfig, null, 2)};\n`;
+      const blob = new Blob([fileContent], { type: "application/javascript" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "config.js";
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast("Downloaded updated config.js");
+    });
+  }
 
   // =========================================================================
   // 10. INTERACTIVE 3D SOUTH INDIAN PLATTER (BLENDER GLB + STEAM + HOVER)
@@ -1844,6 +2431,8 @@
     renderGallery();
     renderReviews();
     syncAllCartUI();
+    initPortals();
+    syncFromGoogleSheet(true);
     initHero3DScene();
     initScrollAndEffects();
   }
