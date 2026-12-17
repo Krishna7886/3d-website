@@ -959,15 +959,22 @@
   });
 
   // =========================================================================
-  // 10. INTERACTIVE 3D SOUTH INDIAN PLATTER (THREE.JS + FALLBACK)
+  // 10. INTERACTIVE 3D SOUTH INDIAN PLATTER (BLENDER GLB + STEAM + HOVER)
   // =========================================================================
   function initHero3DScene() {
     const canvas = document.getElementById("hero-3d-canvas");
     const fallback = document.getElementById("hero-3d-fallback");
     const stage = document.getElementById("hero-3d-stage");
     const hint = document.getElementById("stage-hint");
+    const loaderEl = document.getElementById("hero-3d-loader");
+    const dishCard = document.getElementById("stage-dish-card");
+    const dishBadge = document.getElementById("stage-dish-badge");
+    const dishTitle = document.getElementById("stage-dish-title");
+    const dishDesc = document.getElementById("stage-dish-desc");
+    const dishAddBtn = document.getElementById("stage-dish-add");
 
-    if (!canvas || typeof THREE === "undefined") {
+    if (!canvas || typeof THREE === "undefined" || typeof THREE.GLTFLoader !== "function") {
+      if (loaderEl) loaderEl.classList.add("hidden");
       if (fallback) fallback.hidden = false;
       if (hint) hint.textContent = "Freshly plated South Indian classics";
       return;
@@ -977,6 +984,7 @@
     try {
       renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "high-performance" });
     } catch (_) {
+      if (loaderEl) loaderEl.classList.add("hidden");
       if (fallback) fallback.hidden = false;
       return;
     }
@@ -984,237 +992,619 @@
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const scene = new THREE.Scene();
 
-    const camera = new THREE.PerspectiveCamera(38, stage.clientWidth / stage.clientHeight, 0.1, 100);
-    camera.position.set(0, 4.1, 6.2);
-    camera.lookAt(0, 0.2, 0);
+    const initialAspect = (stage.clientWidth || 400) / Math.max(1, stage.clientHeight || 360);
+    const camera = new THREE.PerspectiveCamera(36, initialAspect, 0.1, 100);
+    camera.position.set(0, 4.3, 4.8);
+    camera.lookAt(0, 0.15, 0);
 
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(stage.clientWidth, stage.clientHeight, false);
+    renderer.outputEncoding = THREE.sRGBEncoding;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.12;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
-    // Warm sunlit lighting
-    const hemiLight = new THREE.HemisphereLight(0xfff9eb, 0x264b35, 1.05);
+    // Procedural Warm Studio Environment Map for realistic Brass & Liquid reflections
+    try {
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      const envScene = new THREE.Scene();
+      envScene.background = new THREE.Color(0x2b241d);
+
+      const box1 = new THREE.Mesh(
+        new THREE.PlaneGeometry(8, 8),
+        new THREE.MeshBasicMaterial({ color: 0xfff5e0, side: THREE.DoubleSide })
+      );
+      box1.position.set(-4, 5, 4);
+      box1.lookAt(0, 0, 0);
+      envScene.add(box1);
+
+      const box2 = new THREE.Mesh(
+        new THREE.PlaneGeometry(10, 6),
+        new THREE.MeshBasicMaterial({ color: 0xffd79a, side: THREE.DoubleSide })
+      );
+      box2.position.set(5, 3, -3);
+      box2.lookAt(0, 0, 0);
+      envScene.add(box2);
+
+      const floorBounce = new THREE.Mesh(
+        new THREE.PlaneGeometry(12, 12),
+        new THREE.MeshBasicMaterial({ color: 0x4b5c3b, side: THREE.DoubleSide })
+      );
+      floorBounce.rotation.x = -Math.PI / 2;
+      floorBounce.position.y = -3;
+      envScene.add(floorBounce);
+
+      scene.environment = pmrem.fromScene(envScene, 0.04).texture;
+      pmrem.dispose();
+    } catch (_) {
+      // Safe fallback if PMREM unsupported
+    }
+
+    // Warm sunlit food-photography lighting
+    const hemiLight = new THREE.HemisphereLight(0xfffaf0, 0x3b2a1a, 0.95);
     scene.add(hemiLight);
 
-    const keyLight = new THREE.DirectionalLight(0xfff2d6, 1.25);
-    keyLight.position.set(4.5, 7.5, 4.5);
+    const keyLight = new THREE.DirectionalLight(0xfff3dc, 1.55);
+    keyLight.position.set(-3.5, 7.0, 4.2);
     keyLight.castShadow = true;
     keyLight.shadow.mapSize.set(1024, 1024);
+    keyLight.shadow.camera.near = 1;
+    keyLight.shadow.camera.far = 20;
+    keyLight.shadow.camera.left = -3.5;
+    keyLight.shadow.camera.right = 3.5;
+    keyLight.shadow.camera.top = 3.5;
+    keyLight.shadow.camera.bottom = -3.5;
+    keyLight.shadow.bias = -0.0005;
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0xffb347, 0.6);
-    rimLight.position.set(-5, 3, -4);
-    scene.add(rimLight);
+    const fillLight = new THREE.DirectionalLight(0xfff8ef, 0.65);
+    fillLight.position.set(4.5, 4.0, 3.0);
+    scene.add(fillLight);
 
-    // Procedural crispy dosa texture
-    function createDosaTexture() {
-      const texCanvas = document.createElement("canvas");
-      texCanvas.width = 256;
-      texCanvas.height = 256;
-      const ctx = texCanvas.getContext("2d");
-      const grad = ctx.createLinearGradient(0, 0, 256, 256);
-      grad.addColorStop(0, "#E79D3B");
-      grad.addColorStop(0.5, "#D37E24");
-      grad.addColorStop(1, "#F2B84B");
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, 256, 256);
-      for (let i = 0; i < 240; i++) {
-        ctx.fillStyle = i % 2 === 0 ? "rgba(120, 52, 8, 0.25)" : "rgba(255, 224, 150, 0.22)";
-        ctx.beginPath();
-        ctx.arc(Math.random() * 256, Math.random() * 256, Math.random() * 5 + 1, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      const tex = new THREE.CanvasTexture(texCanvas);
-      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-      return tex;
-    }
+    const rimLight = new THREE.DirectionalLight(0xffbe6b, 0.9);
+    rimLight.position.set(1.5, 4.5, -5.0);
+    scene.add(rimLight);
 
     const platterGroup = new THREE.Group();
     scene.add(platterGroup);
 
-    // Brushed Stainless Steel Plate
-    const steelMat = new THREE.MeshStandardMaterial({ color: 0xe6ebee, metalness: 0.78, roughness: 0.26 });
-    const plateBase = new THREE.Mesh(new THREE.CylinderGeometry(2.55, 2.32, 0.14, 48), steelMat);
-    plateBase.receiveShadow = true;
-    platterGroup.add(plateBase);
-
-    const plateRim = new THREE.Mesh(new THREE.TorusGeometry(2.5, 0.08, 16, 48), steelMat);
-    plateRim.rotation.x = Math.PI / 2;
-    plateRim.position.y = 0.08;
-    platterGroup.add(plateRim);
-
-    // Fresh Banana Leaf
-    const leafMat = new THREE.MeshStandardMaterial({ color: 0x1e6b40, roughness: 0.48, metalness: 0.05 });
-    const bananaLeaf = new THREE.Mesh(new THREE.CylinderGeometry(2.26, 2.26, 0.03, 40), leafMat);
-    bananaLeaf.scale.set(1.02, 1, 0.86);
-    bananaLeaf.position.y = 0.09;
-    bananaLeaf.receiveShadow = true;
-    platterGroup.add(bananaLeaf);
-
-    // Leaf midrib vein
-    const vein = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.028, 0.018, 4.3, 12),
-      new THREE.MeshStandardMaterial({ color: 0x3b8c59, roughness: 0.6 })
+    // Ground contact shadow catcher underneath the platter
+    const shadowPlane = new THREE.Mesh(
+      new THREE.CircleGeometry(3.4, 48),
+      new THREE.ShadowMaterial({ opacity: 0.18 })
     );
-    vein.rotation.z = Math.PI / 2;
-    vein.position.set(0, 0.11, 0.05);
-    platterGroup.add(vein);
+    shadowPlane.rotation.x = -Math.PI / 2;
+    shadowPlane.position.y = -0.01;
+    shadowPlane.receiveShadow = true;
+    platterGroup.add(shadowPlane);
 
-    // Crispy Golden Masala Dosa Cone
-    const dosaMat = new THREE.MeshStandardMaterial({
-      map: createDosaTexture(),
-      roughness: 0.55,
-      metalness: 0.05,
-      side: THREE.DoubleSide
-    });
-    const dosaCone = new THREE.Mesh(new THREE.ConeGeometry(0.56, 2.35, 32, 1, true), dosaMat);
-    dosaCone.rotation.z = Math.PI / 2.05;
-    dosaCone.rotation.y = 0.35;
-    dosaCone.position.set(-0.35, 0.54, -0.35);
-    dosaCone.castShadow = true;
-    platterGroup.add(dosaCone);
-
-    // Potato masala peek inside dosa
-    const masalaFill = new THREE.Mesh(
-      new THREE.SphereGeometry(0.32, 16, 16),
-      new THREE.MeshStandardMaterial({ color: 0xf4b942, roughness: 0.8 })
-    );
-    masalaFill.position.set(0.65, 0.38, -0.72);
-    platterGroup.add(masalaFill);
-
-    // Steamed Fluffy Idlis (x2)
-    const idliMat = new THREE.MeshStandardMaterial({ color: 0xfbf7ee, roughness: 0.85 });
-    function makeIdli(x, z) {
-      const idli = new THREE.Mesh(new THREE.SphereGeometry(0.42, 24, 18), idliMat);
-      idli.scale.set(1, 0.54, 1);
-      idli.position.set(x, 0.28, z);
-      idli.castShadow = true;
-      idli.receiveShadow = true;
-      platterGroup.add(idli);
-    }
-    makeIdli(-1.05, 0.72);
-    makeIdli(-0.22, 1.05);
-
-    // Golden Medu Vada
-    const vadaMat = new THREE.MeshStandardMaterial({ color: 0xc96e1f, roughness: 0.62 });
-    const vada = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.145, 16, 28), vadaMat);
-    vada.rotation.x = Math.PI / 2;
-    vada.position.set(0.75, 0.25, 0.92);
-    vada.castShadow = true;
-    platterGroup.add(vada);
-
-    // Three Steel Katoris: Sambar, Coconut Chutney, Red Chutney
-    function makeKatori(x, z, liquidColor) {
-      const group = new THREE.Group();
-      const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.37, 0.26, 0.28, 24), steelMat);
-      cup.castShadow = true;
-      group.add(cup);
-
-      const liquid = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.33, 0.33, 0.05, 24),
-        new THREE.MeshStandardMaterial({ color: liquidColor, roughness: 0.32 })
-      );
-      liquid.position.y = 0.125;
-      group.add(liquid);
-
-      group.position.set(x, 0.24, z);
-      platterGroup.add(group);
-    }
-    makeKatori(1.38, -0.05, 0xd9611e); // Sambar
-    makeKatori(0.95, -1.15, 0xfaf7ef); // Coconut Chutney
-    makeKatori(-0.18, -1.32, 0xc83e22); // Tomato Kara Chutney
-
-    // Brass Filter Coffee Davara & Tumbler
-    const brassMat = new THREE.MeshStandardMaterial({ color: 0xd9a441, metalness: 0.78, roughness: 0.24 });
-    const coffeeGroup = new THREE.Group();
-    const davara = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.3, 0.26, 28), brassMat);
-    davara.castShadow = true;
-    coffeeGroup.add(davara);
-
-    const tumbler = new THREE.Mesh(new THREE.CylinderGeometry(0.31, 0.25, 0.62, 28), brassMat);
-    tumbler.position.y = 0.31;
-    tumbler.castShadow = true;
-    coffeeGroup.add(tumbler);
-
-    const coffeeFoam = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.28, 0.28, 0.05, 24),
-      new THREE.MeshStandardMaterial({ color: 0xb07241, roughness: 0.5 })
-    );
-    coffeeFoam.position.y = 0.60;
-    coffeeGroup.add(coffeeFoam);
-
-    coffeeGroup.position.set(1.85, 0.16, 1.35);
-    platterGroup.add(coffeeGroup);
-
-    // Floating Curry Leaves around platter
-    const floatingLeaves = [];
-    const curryLeafGeo = new THREE.SphereGeometry(0.11, 10, 8);
-    const curryLeafMat = new THREE.MeshStandardMaterial({ color: 0x2f8a4b, roughness: 0.5 });
-    [
-      [-2.1, 0.9, -0.8],
-      [2.1, 1.1, -0.9],
-      [-1.8, 0.85, 1.4]
-    ].forEach((pos, idx) => {
-      const leaf = new THREE.Mesh(curryLeafGeo, curryLeafMat);
-      leaf.scale.set(1.6, 0.2, 0.7);
-      leaf.position.set(pos[0], pos[1], pos[2]);
-      leaf.userData = { baseY: pos[1], phase: idx * 2.1 };
-      platterGroup.add(leaf);
-      floatingLeaves.push(leaf);
-    });
-
-    // Camera Presets for Interactive Switcher
-    const cameraViews = {
-      platter: { pos: new THREE.Vector3(0, 4.1, 6.2), target: new THREE.Vector3(0, 0.2, 0) },
-      dosa: { pos: new THREE.Vector3(-1.2, 2.5, 3.6), target: new THREE.Vector3(-0.3, 0.45, -0.3) },
-      idli: { pos: new THREE.Vector3(-1.4, 2.4, 3.8), target: new THREE.Vector3(-0.2, 0.25, 0.85) },
-      coffee: { pos: new THREE.Vector3(2.9, 2.1, 3.6), target: new THREE.Vector3(1.6, 0.45, 1.2) }
+    // Dish metadata for per-object interactivity & menu integration
+    const DISH_INFO = {
+      dosa: {
+        view: "dosa",
+        badge: "Crispy Roast",
+        title: "Masala Dosa",
+        desc: "Golden spiral-rolled crepe with spiced potato palya inside",
+        menuId: "masala-dosa"
+      },
+      idli: {
+        view: "idli",
+        badge: "Steamed Trio",
+        title: "Soft Idli (3 Pcs)",
+        desc: "Fluffy fermented rice cakes steamed to airy perfection",
+        menuId: "plain-idli"
+      },
+      vada: {
+        view: "idli",
+        badge: "Golden Crunch",
+        title: "Medu Vada",
+        desc: "Crispy urad dal savoury donut spiced with black pepper",
+        menuId: "medu-vada"
+      },
+      sambar: {
+        view: "sambar",
+        badge: "Hot & Tangy",
+        title: "Drumstick Sambar",
+        desc: "Simmered toor dal stew with moringa, tomato & curry leaves",
+        menuId: null
+      },
+      chutney: {
+        view: "sambar",
+        badge: "Fresh Ground",
+        title: "Coconut Chutney",
+        desc: "Creamy coconut paste tempered with mustard & curry leaves",
+        menuId: null
+      },
+      coffee: {
+        view: "coffee",
+        badge: "Brass Tumbler",
+        title: "Madras Filter Kaapi",
+        desc: "Steaming Chikmagalur decoction frothed in a brushed brass tumbler",
+        menuId: "filter-coffee"
+      },
+      leaf: {
+        view: "platter",
+        badge: "Traditional",
+        title: "Fresh Banana Leaf",
+        desc: "Aromatic tropical leaf lining that enhances warm tiffins",
+        menuId: null
+      },
+      plate: {
+        view: "platter",
+        badge: "Handcrafted",
+        title: "Terracotta Platter",
+        desc: "Hand-painted earthenware plate with traditional white border",
+        menuId: null
+      }
     };
-    let targetCamPos = cameraViews.platter.pos.clone();
-    let targetLookAt = cameraViews.platter.target.clone();
-    const currentLookAt = cameraViews.platter.target.clone();
 
+    const ROOT_TO_DISH_KEY = {
+      MasalaDosa: "dosa",
+      Idli_1: "idli",
+      Idli_2: "idli",
+      Idli_3: "idli",
+      MeduVada: "vada",
+      SambarBowl: "sambar",
+      ChutneyBowl: "chutney",
+      BrassTumbler: "coffee",
+      BananaLeaf: "leaf",
+      TerracottaPlate: "plate"
+    };
+
+    const LIFTABLE_KEYS = new Set(["dosa", "idli", "vada", "sambar", "chutney", "coffee"]);
+
+    // State for interactive dishes, raycasting, steam particles & camera views
+    const interactiveMeshes = [];
+    const interactiveRoots = new Map(); // rootObject -> { key, basePos, baseScale, lift, bounceVel, meshes }
+    const dishLocalCenters = {};
+    const steamSystems = [];
+    let spiceMotes = null;
+    let activeView = "platter";
+    let hoveredRoot = null;
+    let selectedDishKey = null;
+    let currentMenuId = null;
+
+    function updateDishCard(dishKey) {
+      if (!dishCard) return;
+      const info = DISH_INFO[dishKey];
+      if (!info) {
+        dishCard.hidden = true;
+        currentMenuId = null;
+        return;
+      }
+      dishBadge.textContent = info.badge;
+      dishTitle.textContent = info.title;
+      dishDesc.textContent = info.desc;
+      currentMenuId = info.menuId;
+      if (dishAddBtn) {
+        const catalogItem = info.menuId ? findCatalogItem(info.menuId) : null;
+        if (catalogItem && catalogItem.available !== false) {
+          dishAddBtn.textContent = `+ Add ₹${catalogItem.price}`;
+          dishAddBtn.hidden = false;
+        } else {
+          dishAddBtn.hidden = true;
+        }
+      }
+      dishCard.hidden = false;
+    }
+
+    if (dishAddBtn) {
+      dishAddBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (currentMenuId) addToCart(currentMenuId);
+      });
+    }
+
+    // Create soft radial smoke/steam sprite texture
+    function createSmokeTexture() {
+      const c = document.createElement("canvas");
+      c.width = 128;
+      c.height = 128;
+      const ctx = c.getContext("2d");
+      const g = ctx.createRadialGradient(64, 64, 6, 64, 64, 62);
+      g.addColorStop(0, "rgba(255, 252, 245, 0.72)");
+      g.addColorStop(0.38, "rgba(255, 248, 236, 0.36)");
+      g.addColorStop(0.72, "rgba(255, 245, 230, 0.10)");
+      g.addColorStop(1, "rgba(255, 245, 230, 0.0)");
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 128, 128);
+      return new THREE.CanvasTexture(c);
+    }
+
+    const smokeTex = createSmokeTexture();
+
+    function createSteamPlume(originVec, count, spread, maxRise, baseSize, speed) {
+      const positions = new Float32Array(count * 3);
+      const colors = new Float32Array(count * 3);
+      const phases = [];
+      for (let i = 0; i < count; i++) {
+        phases.push({
+          age: Math.random(),
+          swayFreq: 1.4 + Math.random() * 1.4,
+          swayAmp: spread * (0.6 + Math.random() * 0.9),
+          offsetAngle: Math.random() * Math.PI * 2,
+          rOffset: Math.random() * spread * 0.55
+        });
+        positions[i * 3] = originVec.x;
+        positions[i * 3 + 1] = originVec.y;
+        positions[i * 3 + 2] = originVec.z;
+        colors[i * 3] = 1.0;
+        colors[i * 3 + 1] = 0.98;
+        colors[i * 3 + 2] = 0.94;
+      }
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+      geo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+      const mat = new THREE.PointsMaterial({
+        size: baseSize,
+        map: smokeTex,
+        transparent: true,
+        opacity: 0.42,
+        depthWrite: false,
+        vertexColors: true,
+        blending: THREE.NormalBlending
+      });
+      const points = new THREE.Points(geo, mat);
+      points.renderOrder = 5;
+      platterGroup.add(points);
+      steamSystems.push({ points, geo, origin: originVec.clone(), phases, maxRise, speed, count });
+    }
+
+    function createSpiceMotes() {
+      const count = 26;
+      const positions = new Float32Array(count * 3);
+      const motes = [];
+      for (let i = 0; i < count; i++) {
+        const angle = (i / count) * Math.PI * 2;
+        const rad = 1.9 + Math.random() * 0.9;
+        const y = 0.35 + Math.random() * 1.1;
+        motes.push({ angle, rad, y, speed: 0.18 + Math.random() * 0.22, bobOffset: Math.random() * Math.PI * 2 });
+        positions[i * 3] = Math.cos(angle) * rad;
+        positions[i * 3 + 1] = y;
+        positions[i * 3 + 2] = Math.sin(angle) * rad;
+      }
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+      const mat = new THREE.PointsMaterial({
+        size: 0.13,
+        map: smokeTex,
+        color: 0xffd27a,
+        transparent: true,
+        opacity: 0.65,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending
+      });
+      spiceMotes = { points: new THREE.Points(geo, mat), geo, motes, count };
+      platterGroup.add(spiceMotes.points);
+    }
+
+    function findLogicalRoot(obj) {
+      let cur = obj;
+      while (cur && cur !== platterGroup) {
+        if (ROOT_TO_DISH_KEY[cur.name]) return cur;
+        cur = cur.parent;
+      }
+      return null;
+    }
+
+    // Responsive camera distance helper
+    function getResponsiveDistScale() {
+      const w = stage.clientWidth || 400;
+      const h = stage.clientHeight || 360;
+      const aspect = w / Math.max(1, h);
+      if (w < 420) return 1.24;
+      if (aspect < 1.05) return 1.18;
+      if (aspect > 1.45) return 0.98;
+      return 1.05;
+    }
+
+    const baseCameraViews = {
+      platter: { offset: new THREE.Vector3(0.0, 4.35, 4.55), target: new THREE.Vector3(0.0, 0.22, -0.05) },
+      dosa: { offset: new THREE.Vector3(0.35, 2.35, 2.75), target: new THREE.Vector3(1.15, 0.45, 0.25) },
+      idli: { offset: new THREE.Vector3(-0.35, 2.25, 2.65), target: new THREE.Vector3(-0.55, 0.30, 0.45) },
+      sambar: { offset: new THREE.Vector3(0.10, 2.30, 2.35), target: new THREE.Vector3(0.0, 0.35, -0.75) },
+      coffee: { offset: new THREE.Vector3(-0.45, 2.05, 2.30), target: new THREE.Vector3(-1.10, 0.65, -1.75) }
+    };
+
+    let targetCamPos = baseCameraViews.platter.offset.clone().multiplyScalar(getResponsiveDistScale());
+    let targetLookAt = baseCameraViews.platter.target.clone();
+    const currentLookAt = targetLookAt.clone();
+    let targetRotY = 0.08;
+    let currentRotY = 0.08;
+    let targetTiltX = 0.0;
+    let currentTiltX = 0.0;
+
+    function focusView(viewName, dishKeyForCard) {
+      activeView = viewName;
+      document.querySelectorAll(".stage-chip").forEach((c) => {
+        c.classList.toggle("active", c.dataset.view === viewName);
+      });
+
+      const dScale = getResponsiveDistScale();
+      const preset = baseCameraViews[viewName] || baseCameraViews.platter;
+
+      // Use dynamically computed dish center if available!
+      let localTarget = preset.target.clone();
+      if (viewName === "dosa" && dishLocalCenters.dosa) {
+        localTarget = dishLocalCenters.dosa.clone();
+      } else if (viewName === "idli" && dishLocalCenters.idli && dishLocalCenters.vada) {
+        localTarget = dishLocalCenters.idli.clone().lerp(dishLocalCenters.vada, 0.45);
+      } else if (viewName === "sambar" && dishLocalCenters.sambar && dishLocalCenters.chutney) {
+        localTarget = dishLocalCenters.sambar.clone().lerp(dishLocalCenters.chutney, 0.35);
+      } else if (viewName === "coffee" && dishLocalCenters.coffee) {
+        localTarget = dishLocalCenters.coffee.clone();
+      }
+
+      // Gently align platter rotation toward a flattering angle for the selected view
+      if (viewName !== "platter") {
+        targetRotY = Math.round(targetRotY / (Math.PI * 2)) * (Math.PI * 2) + 0.08;
+      }
+
+      // Compute rotated world target at ideal angle
+      const cosR = Math.cos(targetRotY);
+      const sinR = Math.sin(targetRotY);
+      const worldTarget = new THREE.Vector3(
+        localTarget.x * cosR + localTarget.z * sinR,
+        localTarget.y,
+        -localTarget.x * sinR + localTarget.z * cosR
+      );
+
+      const viewDir = preset.offset.clone().sub(preset.target).multiplyScalar(dScale);
+      targetLookAt = worldTarget;
+      targetCamPos = worldTarget.clone().add(viewDir);
+
+      if (dishKeyForCard) {
+        selectedDishKey = dishKeyForCard;
+        updateDishCard(dishKeyForCard);
+      } else if (viewName === "platter") {
+        selectedDishKey = null;
+        if (dishCard) dishCard.hidden = true;
+      }
+    }
+
+    // Load Blender-generated platter.glb
+    const gltfLoader = new THREE.GLTFLoader();
+    gltfLoader.load(
+      "assets/platter.glb",
+      (gltf) => {
+        const model = gltf.scene;
+
+        // Normalize scale & center onto stage (measure in clean unrotated platterGroup space)
+        const savedRotY = platterGroup.rotation.y;
+        const savedRotX = platterGroup.rotation.x;
+        const savedPosY = platterGroup.position.y;
+        platterGroup.rotation.set(0, 0, 0);
+        platterGroup.position.set(0, 0, 0);
+        platterGroup.updateMatrixWorld(true);
+
+        const rawBox = new THREE.Box3().setFromObject(model);
+        const rawSize = new THREE.Vector3();
+        rawBox.getSize(rawSize);
+        const maxHoriz = Math.max(rawSize.x, rawSize.z) || 0.38;
+        const normScale = 4.25 / maxHoriz;
+        model.scale.setScalar(normScale);
+
+        model.updateMatrixWorld(true);
+        const scaledBox = new THREE.Box3().setFromObject(model);
+        const center = new THREE.Vector3();
+        scaledBox.getCenter(center);
+        model.position.set(-center.x, -scaledBox.min.y, -center.z);
+        platterGroup.add(model);
+        model.updateMatrixWorld(true);
+
+        // Register meshes, shadows, PBR settings, and logical dish roots
+        model.traverse((child) => {
+          if (child.isMesh) {
+            child.castShadow = true;
+            child.receiveShadow = true;
+            if (child.material) {
+              const mats = Array.isArray(child.material) ? child.material : [child.material];
+              mats.forEach((m) => {
+                if (m.metalness > 0.5) {
+                  m.envMapIntensity = 1.35;
+                } else {
+                  m.envMapIntensity = 0.55;
+                }
+                m.needsUpdate = true;
+              });
+            }
+            const root = findLogicalRoot(child);
+            if (root) {
+              child.userData.dishRoot = root;
+              interactiveMeshes.push(child);
+              if (!interactiveRoots.has(root)) {
+                interactiveRoots.set(root, {
+                  key: ROOT_TO_DISH_KEY[root.name],
+                  basePos: root.position.clone(),
+                  baseScale: root.scale.clone(),
+                  lift: 0,
+                  bounceVel: 0,
+                  meshes: []
+                });
+              }
+              interactiveRoots.get(root).meshes.push(child);
+            }
+          }
+        });
+
+        // Compute dynamic local centers for each dish (for camera focus & 3D steam plumes!)
+        const accumByKey = {};
+        interactiveRoots.forEach((meta, root) => {
+          const box = new THREE.Box3().setFromObject(root);
+          const c = new THREE.Vector3();
+          box.getCenter(c);
+          const top = new THREE.Vector3(c.x, box.max.y, c.z);
+          if (!accumByKey[meta.key]) {
+            accumByKey[meta.key] = { centerSum: c.clone(), topMax: top.clone(), count: 1 };
+          } else {
+            accumByKey[meta.key].centerSum.add(c);
+            accumByKey[meta.key].topMax.y = Math.max(accumByKey[meta.key].topMax.y, top.y);
+            accumByKey[meta.key].count += 1;
+          }
+        });
+
+        Object.keys(accumByKey).forEach((k) => {
+          const entry = accumByKey[k];
+          dishLocalCenters[k] = entry.centerSum.divideScalar(entry.count);
+        });
+
+        // Spawn 3D rising steam/smoke plumes right above the hot dishes!
+        if (!prefersReducedMotion) {
+          if (accumByKey.coffee) {
+            const p = dishLocalCenters.coffee.clone();
+            p.y = accumByKey.coffee.topMax.y + 0.02;
+            createSteamPlume(p, 26, 0.24, 1.45, 0.42, 0.36);
+          }
+          if (accumByKey.sambar) {
+            const p = dishLocalCenters.sambar.clone();
+            p.y = accumByKey.sambar.topMax.y + 0.02;
+            createSteamPlume(p, 22, 0.26, 1.25, 0.40, 0.30);
+          }
+          if (accumByKey.idli) {
+            const p = dishLocalCenters.idli.clone();
+            p.y = accumByKey.idli.topMax.y + 0.02;
+            createSteamPlume(p, 18, 0.38, 1.05, 0.44, 0.24);
+          }
+          if (accumByKey.dosa) {
+            const p = dishLocalCenters.dosa.clone();
+            p.y = accumByKey.dosa.topMax.y - 0.05;
+            createSteamPlume(p, 16, 0.34, 0.95, 0.42, 0.22);
+          }
+          createSpiceMotes();
+        }
+
+        platterGroup.rotation.y = savedRotY;
+        platterGroup.rotation.x = savedRotX;
+        platterGroup.position.y = savedPosY;
+        if (loaderEl) loaderEl.classList.add("hidden");
+        focusView("platter", null);
+      },
+      undefined,
+      () => {
+        if (loaderEl) loaderEl.classList.add("hidden");
+        if (fallback) fallback.hidden = false;
+      }
+    );
+
+    // Interactive View Chips
     document.querySelectorAll(".stage-chip").forEach((chip) => {
       chip.addEventListener("click", () => {
-        document.querySelectorAll(".stage-chip").forEach((c) => c.classList.remove("active"));
-        chip.classList.add("active");
-        const v = cameraViews[chip.dataset.view] || cameraViews.platter;
-        targetCamPos = v.pos.clone();
-        targetLookAt = v.target.clone();
+        const view = chip.dataset.view || "platter";
+        const cardMap = {
+          dosa: "dosa",
+          idli: "idli",
+          sambar: "sambar",
+          coffee: "coffee",
+          platter: null
+        };
+        focusView(view, cardMap[view]);
       });
     });
 
-    // Drag to rotate interaction
+    // Raycasting for per-object hover & tap responsiveness
+    const raycaster = new THREE.Raycaster();
+    const pointerNdc = new THREE.Vector2();
+
+    function hitTestDish(clientX, clientY) {
+      if (!interactiveMeshes.length) return null;
+      const rect = canvas.getBoundingClientRect();
+      if (!rect.width || !rect.height) return null;
+      pointerNdc.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+      pointerNdc.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+      raycaster.setFromCamera(pointerNdc, camera);
+      const hits = raycaster.intersectObjects(interactiveMeshes, false);
+      if (!hits.length) return null;
+      return hits[0].object.userData.dishRoot || null;
+    }
+
+    // Drag to rotate + vertical tilt + click/tap to focus individual items
     let isDragging = false;
+    let dragDistance = 0;
     let prevX = 0;
-    let targetRotY = -0.25;
-    let currentRotY = -0.25;
+    let prevY = 0;
 
     canvas.addEventListener("pointerdown", (e) => {
       isDragging = true;
+      dragDistance = 0;
       prevX = e.clientX;
-    });
-    window.addEventListener("pointerup", () => {
-      isDragging = false;
-    });
-    window.addEventListener("pointermove", (e) => {
-      if (!isDragging) return;
-      const dx = e.clientX - prevX;
-      prevX = e.clientX;
-      targetRotY += dx * 0.009;
+      prevY = e.clientY;
     });
 
-    // Resize Observer
+    window.addEventListener("pointerup", (e) => {
+      if (!isDragging) return;
+      isDragging = false;
+      if (dragDistance < 7) {
+        const hitRoot = hitTestDish(e.clientX, e.clientY);
+        if (hitRoot && interactiveRoots.has(hitRoot)) {
+          const meta = interactiveRoots.get(hitRoot);
+          if (LIFTABLE_KEYS.has(meta.key)) {
+            meta.bounceVel = 0.11;
+          }
+          const info = DISH_INFO[meta.key];
+          if (info) {
+            focusView(info.view, meta.key);
+          }
+        }
+      }
+    });
+
+    canvas.addEventListener("pointermove", (e) => {
+      if (isDragging) {
+        const dx = e.clientX - prevX;
+        const dy = e.clientY - prevY;
+        dragDistance += Math.hypot(dx, dy);
+        prevX = e.clientX;
+        prevY = e.clientY;
+        targetRotY += dx * 0.0095;
+        targetTiltX = Math.max(-0.22, Math.min(0.28, targetTiltX + dy * 0.0035));
+        canvas.style.cursor = "grabbing";
+        return;
+      }
+
+      if (e.pointerType === "mouse") {
+        const hitRoot = hitTestDish(e.clientX, e.clientY);
+        hoveredRoot = hitRoot;
+        if (hitRoot && interactiveRoots.has(hitRoot)) {
+          const meta = interactiveRoots.get(hitRoot);
+          canvas.style.cursor = "pointer";
+          updateDishCard(meta.key);
+        } else {
+          canvas.style.cursor = "grab";
+          if (selectedDishKey) {
+            updateDishCard(selectedDishKey);
+          } else if (dishCard) {
+            dishCard.hidden = true;
+          }
+        }
+      }
+    });
+
+    canvas.addEventListener("pointerleave", () => {
+      hoveredRoot = null;
+      if (!isDragging) {
+        canvas.style.cursor = "grab";
+        if (selectedDishKey) {
+          updateDishCard(selectedDishKey);
+        } else if (dishCard) {
+          dishCard.hidden = true;
+        }
+      }
+    });
+
+    // Resize Observer (recalculates aspect & responsive framing)
     const resizeObserver = new ResizeObserver(() => {
       if (!stage.clientWidth || !stage.clientHeight) return;
       camera.aspect = stage.clientWidth / stage.clientHeight;
       camera.updateProjectionMatrix();
       renderer.setSize(stage.clientWidth, stage.clientHeight, false);
+      if (activeView === "platter") {
+        focusView("platter", selectedDishKey);
+      }
     });
     resizeObserver.observe(stage);
 
-    // Pause animation loop when hero is scrolled out of view for mobile battery/FPS
+    // Pause animation loop when hero is scrolled out of view
     let isVisible = true;
     const visObserver = new IntersectionObserver(
       (entries) => {
@@ -1229,24 +1619,78 @@
       requestAnimationFrame(animate);
       if (!isVisible) return;
 
-      const t = clock.getElapsedTime();
-      if (!prefersReducedMotion && !isDragging) {
+      const dt = Math.min(0.05, clock.getDelta());
+      const t = clock.elapsedTime;
+
+      if (!prefersReducedMotion && !isDragging && !hoveredRoot && activeView === "platter") {
         targetRotY += 0.0022;
       }
 
-      currentRotY += (targetRotY - currentRotY) * 0.08;
+      currentRotY += (targetRotY - currentRotY) * 0.09;
+      currentTiltX += (targetTiltX - currentTiltX) * 0.09;
       platterGroup.rotation.y = currentRotY;
+      platterGroup.rotation.x = currentTiltX;
 
       if (!prefersReducedMotion) {
-        platterGroup.position.y = Math.sin(t * 1.4) * 0.05;
-        floatingLeaves.forEach((leaf) => {
-          leaf.position.y = leaf.userData.baseY + Math.sin(t * 2 + leaf.userData.phase) * 0.1;
-          leaf.rotation.z = Math.sin(t * 1.6 + leaf.userData.phase) * 0.25;
-        });
+        platterGroup.position.y = Math.sin(t * 1.35) * 0.03;
       }
 
-      camera.position.lerp(targetCamPos, 0.07);
-      currentLookAt.lerp(targetLookAt, 0.07);
+      // Animate per-dish hover lift, click bounce & subtle warm highlight
+      interactiveRoots.forEach((meta, root) => {
+        const isHovered = root === hoveredRoot;
+        const canLift = LIFTABLE_KEYS.has(meta.key);
+        const goalLift = canLift && isHovered ? 0.14 : 0.0;
+
+        // Spring bounce physics
+        meta.bounceVel += (goalLift - meta.lift) * 140 * dt;
+        meta.bounceVel *= Math.exp(-12 * dt);
+        meta.lift += meta.bounceVel * dt;
+
+        root.position.y = meta.basePos.y + Math.max(-0.02, meta.lift);
+        const s = canLift ? 1.0 + Math.max(0, meta.lift) * 0.35 : 1.0;
+        root.scale.set(meta.baseScale.x * s, meta.baseScale.y * s, meta.baseScale.z * s);
+      });
+
+      // Animate 3D rising steam/smoke plumes
+      steamSystems.forEach((sys) => {
+        const posArr = sys.geo.attributes.position.array;
+        const colArr = sys.geo.attributes.color.array;
+        for (let i = 0; i < sys.count; i++) {
+          const ph = sys.phases[i];
+          ph.age = (ph.age + dt * sys.speed) % 1.0;
+          const a = ph.age;
+          const fade = Math.sin(a * Math.PI); // 0 -> 1 -> 0 smooth lifecycle
+          const spreadFactor = 1.0 + a * 1.6;
+          const swirlAngle = ph.offsetAngle + t * ph.swayFreq + a * 2.4;
+
+          posArr[i * 3] = sys.origin.x + Math.cos(swirlAngle) * ph.rOffset * spreadFactor + Math.sin(t * 1.2 + i) * ph.swayAmp * a;
+          posArr[i * 3 + 1] = sys.origin.y + a * sys.maxRise;
+          posArr[i * 3 + 2] = sys.origin.z + Math.sin(swirlAngle) * ph.rOffset * spreadFactor;
+
+          const brightness = 0.65 + 0.35 * fade;
+          colArr[i * 3] = brightness;
+          colArr[i * 3 + 1] = brightness * 0.97;
+          colArr[i * 3 + 2] = brightness * 0.92;
+        }
+        sys.geo.attributes.position.needsUpdate = true;
+        sys.geo.attributes.color.needsUpdate = true;
+      });
+
+      // Animate warm floating spice/ghee motes
+      if (spiceMotes) {
+        const arr = spiceMotes.geo.attributes.position.array;
+        for (let i = 0; i < spiceMotes.count; i++) {
+          const m = spiceMotes.motes[i];
+          const ang = m.angle + t * m.speed;
+          arr[i * 3] = Math.cos(ang) * m.rad;
+          arr[i * 3 + 1] = m.y + Math.sin(t * 1.8 + m.bobOffset) * 0.14;
+          arr[i * 3 + 2] = Math.sin(ang) * m.rad;
+        }
+        spiceMotes.geo.attributes.position.needsUpdate = true;
+      }
+
+      camera.position.lerp(targetCamPos, 0.08);
+      currentLookAt.lerp(targetLookAt, 0.08);
       camera.lookAt(currentLookAt);
 
       renderer.render(scene, camera);

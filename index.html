@@ -191,6 +191,22 @@
             <!-- Three.js WebGL Canvas -->
             <canvas id="hero-3d-canvas" aria-label="Interactive 3D South Indian tiffin platter featuring crispy dosa, steamed idli, medu vada, chutneys, sambar, and filter coffee"></canvas>
 
+            <!-- 3D Model Loading Indicator -->
+            <div class="hero-3d-loader" id="hero-3d-loader" role="status" aria-live="polite">
+              <span class="loader-spinner" aria-hidden="true"></span>
+              <span>Plating fresh 3D tiffin…</span>
+            </div>
+
+            <!-- Interactive Per-Dish Tooltip / Inspector Card -->
+            <div class="stage-dish-card" id="stage-dish-card" hidden>
+              <div class="stage-dish-meta">
+                <span class="stage-dish-badge" id="stage-dish-badge">Dish</span>
+                <strong class="stage-dish-title" id="stage-dish-title">Masala Dosa</strong>
+                <p class="stage-dish-desc" id="stage-dish-desc">Golden ghee-roasted crepe</p>
+              </div>
+              <button type="button" class="stage-dish-add" id="stage-dish-add" hidden>+ Add</button>
+            </div>
+
             <!-- Graceful CSS/SVG Fallback if WebGL unavailable -->
             <div class="hero-3d-fallback" id="hero-3d-fallback" hidden>
               <div class="fallback-plate">
@@ -208,10 +224,11 @@
               <button type="button" class="stage-chip active" data-view="platter">Full Platter</button>
               <button type="button" class="stage-chip" data-view="dosa">Crispy Dosa</button>
               <button type="button" class="stage-chip" data-view="idli">Idli &amp; Vada</button>
+              <button type="button" class="stage-chip" data-view="sambar">Sambar &amp; Chutney</button>
               <button type="button" class="stage-chip" data-view="coffee">Filter Kaapi</button>
             </div>
 
-            <p class="stage-hint" id="stage-hint">Drag to rotate 3D platter</p>
+            <p class="stage-hint" id="stage-hint">Drag to rotate · Tap any dish to inspect</p>
           </div>
         </div>
       </div>
@@ -725,8 +742,9 @@
   <!-- TOAST NOTIFICATION -->
   <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
 
-  <!-- Scripts: Three.js UMD + Config + Application Logic -->
+  <!-- Scripts: Three.js UMD + GLTFLoader + Config + Application Logic -->
   <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
   <script src="config.js"></script>
   <script src="app.js"></script>
 </body>
