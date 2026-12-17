@@ -1363,11 +1363,15 @@
       }
     }
 
-    // Load Blender-generated platter.glb
+    // Load Blender-generated platter.glb (supports both HTTP/GitHub Pages and offline file://)
     const gltfLoader = new THREE.GLTFLoader();
-    gltfLoader.load(
-      "assets/platter.glb",
-      (gltf) => {
+
+    function showFallback() {
+      if (loaderEl) loaderEl.classList.add("hidden");
+      if (fallback) fallback.hidden = false;
+    }
+
+    function onGltfLoaded(gltf) {
         const model = gltf.scene;
 
         // Normalize scale & center onto stage (measure in clean unrotated platterGroup space)
@@ -1479,13 +1483,42 @@
         platterGroup.position.y = savedPosY;
         if (loaderEl) loaderEl.classList.add("hidden");
         focusView("platter", null);
-      },
-      undefined,
-      () => {
-        if (loaderEl) loaderEl.classList.add("hidden");
-        if (fallback) fallback.hidden = false;
+    }
+
+    function loadViaDataScript() {
+      if (window.__PLATTER_GLB_B64__) {
+        parseB64Glb(window.__PLATTER_GLB_B64__);
+        return;
       }
-    );
+      const s = document.createElement("script");
+      s.src = "assets/platter.data.js";
+      s.onload = () => {
+        if (window.__PLATTER_GLB_B64__) {
+          parseB64Glb(window.__PLATTER_GLB_B64__);
+        } else {
+          showFallback();
+        }
+      };
+      s.onerror = showFallback;
+      document.body.appendChild(s);
+    }
+
+    function parseB64Glb(b64) {
+      try {
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        gltfLoader.parse(bytes.buffer, "", onGltfLoaded, showFallback);
+      } catch (_) {
+        showFallback();
+      }
+    }
+
+    if (window.location.protocol === "file:") {
+      loadViaDataScript();
+    } else {
+      gltfLoader.load("assets/platter.glb", onGltfLoaded, undefined, loadViaDataScript);
+    }
 
     // Interactive View Chips
     document.querySelectorAll(".stage-chip").forEach((chip) => {
