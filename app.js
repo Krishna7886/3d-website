@@ -1293,20 +1293,21 @@
       const w = stage.clientWidth || 400;
       const h = stage.clientHeight || 360;
       const aspect = w / Math.max(1, h);
-      if (w < 420) return 1.24;
-      if (aspect < 1.05) return 1.18;
-      if (aspect > 1.45) return 0.98;
-      return 1.05;
+      if (w < 420) return 1.26;
+      if (aspect < 1.05) return 1.20;
+      if (aspect > 1.45) return 1.02;
+      return 1.08;
     }
 
     const baseCameraViews = {
-      platter: { offset: new THREE.Vector3(0.0, 4.35, 4.55), target: new THREE.Vector3(0.0, 0.22, -0.05) },
-      dosa: { offset: new THREE.Vector3(0.35, 2.35, 2.75), target: new THREE.Vector3(1.15, 0.45, 0.25) },
-      idli: { offset: new THREE.Vector3(-0.35, 2.25, 2.65), target: new THREE.Vector3(-0.55, 0.30, 0.45) },
-      sambar: { offset: new THREE.Vector3(0.10, 2.30, 2.35), target: new THREE.Vector3(0.0, 0.35, -0.75) },
-      coffee: { offset: new THREE.Vector3(-0.45, 2.05, 2.30), target: new THREE.Vector3(-1.10, 0.65, -1.75) }
+      platter: { offset: new THREE.Vector3(0.0, 5.05, 5.35), target: new THREE.Vector3(0.0, 0.22, -0.05) },
+      dosa: { offset: new THREE.Vector3(0.55, 3.35, 3.75), target: new THREE.Vector3(0.65, 0.35, 0.12) },
+      idli: { offset: new THREE.Vector3(-0.35, 3.25, 3.75), target: new THREE.Vector3(-0.32, 0.25, 0.25) },
+      sambar: { offset: new THREE.Vector3(0.10, 3.35, 3.55), target: new THREE.Vector3(0.0, 0.30, -0.45) },
+      coffee: { offset: new THREE.Vector3(-0.45, 3.15, 3.55), target: new THREE.Vector3(-0.65, 0.45, -1.05) }
     };
 
+    let userZoom = 1.0;
     let targetCamPos = baseCameraViews.platter.offset.clone().multiplyScalar(getResponsiveDistScale());
     let targetLookAt = baseCameraViews.platter.target.clone();
     const currentLookAt = targetLookAt.clone();
@@ -1321,29 +1322,24 @@
         c.classList.toggle("active", c.dataset.view === viewName);
       });
 
-      const dScale = getResponsiveDistScale();
+      const dScale = getResponsiveDistScale() * userZoom;
       const preset = baseCameraViews[viewName] || baseCameraViews.platter;
 
-      // Use dynamically computed dish center if available!
+      // Blend dish center slightly toward platter center so neighboring items stay easy to reach
+      const platterCenter = new THREE.Vector3(0, 0.22, -0.05);
       let localTarget = preset.target.clone();
       if (viewName === "dosa" && dishLocalCenters.dosa) {
-        localTarget = dishLocalCenters.dosa.clone();
+        localTarget = dishLocalCenters.dosa.clone().lerp(platterCenter, 0.38);
       } else if (viewName === "idli" && dishLocalCenters.idli && dishLocalCenters.vada) {
-        localTarget = dishLocalCenters.idli.clone().lerp(dishLocalCenters.vada, 0.45);
+        localTarget = dishLocalCenters.idli.clone().lerp(dishLocalCenters.vada, 0.45).lerp(platterCenter, 0.35);
       } else if (viewName === "sambar" && dishLocalCenters.sambar && dishLocalCenters.chutney) {
-        localTarget = dishLocalCenters.sambar.clone().lerp(dishLocalCenters.chutney, 0.35);
+        localTarget = dishLocalCenters.sambar.clone().lerp(dishLocalCenters.chutney, 0.35).lerp(platterCenter, 0.35);
       } else if (viewName === "coffee" && dishLocalCenters.coffee) {
-        localTarget = dishLocalCenters.coffee.clone();
+        localTarget = dishLocalCenters.coffee.clone().lerp(platterCenter, 0.38);
       }
 
-      // Gently align platter rotation toward a flattering angle for the selected view
-      if (viewName !== "platter") {
-        targetRotY = Math.round(targetRotY / (Math.PI * 2)) * (Math.PI * 2) + 0.08;
-      }
-
-      // Compute rotated world target at ideal angle
-      const cosR = Math.cos(targetRotY);
-      const sinR = Math.sin(targetRotY);
+      const cosR = Math.cos(currentRotY);
+      const sinR = Math.sin(currentRotY);
       const worldTarget = new THREE.Vector3(
         localTarget.x * cosR + localTarget.z * sinR,
         localTarget.y,
@@ -1386,7 +1382,7 @@
         const rawSize = new THREE.Vector3();
         rawBox.getSize(rawSize);
         const maxHoriz = Math.max(rawSize.x, rawSize.z) || 0.38;
-        const normScale = 4.25 / maxHoriz;
+        const normScale = 3.55 / maxHoriz;
         model.scale.setScalar(normScale);
 
         model.updateMatrixWorld(true);
@@ -1422,8 +1418,8 @@
                   key: ROOT_TO_DISH_KEY[root.name],
                   basePos: root.position.clone(),
                   baseScale: root.scale.clone(),
-                  lift: 0,
-                  bounceVel: 0,
+                  bulge: 0,
+                  bulgeVel: 0,
                   meshes: []
                 });
               }
@@ -1551,14 +1547,38 @@
       return hits[0].object.userData.dishRoot || null;
     }
 
-    // Drag to rotate + vertical tilt + click/tap to focus individual items
+    // Drag to rotate + vertical tilt + wheel zoom + click/tap to focus individual items
     let isDragging = false;
+    let isPointerInStage = false;
+    let lastInteractTime = 0;
     let dragDistance = 0;
     let prevX = 0;
     let prevY = 0;
 
+    stage.addEventListener("pointerenter", () => {
+      isPointerInStage = true;
+    });
+    stage.addEventListener("pointerleave", () => {
+      isPointerInStage = false;
+      hoveredRoot = null;
+    });
+
+    canvas.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      lastInteractTime = performance.now();
+      userZoom = Math.max(0.72, Math.min(1.45, userZoom + e.deltaY * 0.0008));
+      focusView(activeView, selectedDishKey);
+    }, { passive: false });
+
+    canvas.addEventListener("dblclick", () => {
+      userZoom = 1.0;
+      targetTiltX = 0.0;
+      focusView("platter", null);
+    });
+
     canvas.addEventListener("pointerdown", (e) => {
       isDragging = true;
+      lastInteractTime = performance.now();
       dragDistance = 0;
       prevX = e.clientX;
       prevY = e.clientY;
@@ -1567,17 +1587,22 @@
     window.addEventListener("pointerup", (e) => {
       if (!isDragging) return;
       isDragging = false;
+      lastInteractTime = performance.now();
       if (dragDistance < 7) {
         const hitRoot = hitTestDish(e.clientX, e.clientY);
         if (hitRoot && interactiveRoots.has(hitRoot)) {
           const meta = interactiveRoots.get(hitRoot);
           if (LIFTABLE_KEYS.has(meta.key)) {
-            meta.bounceVel = 0.11;
+            meta.bulgeVel = 0.95;
           }
           const info = DISH_INFO[meta.key];
           if (info) {
             focusView(info.view, meta.key);
           }
+        } else {
+          // Clicking empty area resets cleanly to Full Platter view
+          userZoom = 1.0;
+          focusView("platter", null);
         }
       }
     });
@@ -1654,34 +1679,48 @@
 
       const dt = Math.min(0.05, clock.getDelta());
       const t = clock.elapsedTime;
+      const idleSinceInteract = performance.now() - lastInteractTime > 1800;
 
-      if (!prefersReducedMotion && !isDragging && !hoveredRoot && activeView === "platter") {
-        targetRotY += 0.0022;
+      // Never spin away while the pointer is hovering inside the stage!
+      if (!prefersReducedMotion && !isDragging && !isPointerInStage && !hoveredRoot && activeView === "platter" && idleSinceInteract) {
+        targetRotY += 0.0020;
       }
 
-      currentRotY += (targetRotY - currentRotY) * 0.09;
-      currentTiltX += (targetTiltX - currentTiltX) * 0.09;
+      currentRotY += (targetRotY - currentRotY) * 0.10;
+      currentTiltX += (targetTiltX - currentTiltX) * 0.10;
       platterGroup.rotation.y = currentRotY;
       platterGroup.rotation.x = currentTiltX;
 
-      if (!prefersReducedMotion) {
-        platterGroup.position.y = Math.sin(t * 1.35) * 0.03;
+      if (!prefersReducedMotion && !isPointerInStage) {
+        platterGroup.position.y = Math.sin(t * 1.35) * 0.025;
+      } else {
+        platterGroup.position.y += (0 - platterGroup.position.y) * 0.12;
       }
 
-      // Animate per-dish hover lift, click bounce & subtle warm highlight
+      // Grounded appetizing bulge + warm subtle highlight (stays anchored on leaf under cursor)
       interactiveRoots.forEach((meta, root) => {
         const isHovered = root === hoveredRoot;
-        const canLift = LIFTABLE_KEYS.has(meta.key);
-        const goalLift = canLift && isHovered ? 0.14 : 0.0;
+        const canBulge = LIFTABLE_KEYS.has(meta.key);
+        const goalBulge = canBulge && isHovered ? 0.075 : 0.0;
 
-        // Spring bounce physics
-        meta.bounceVel += (goalLift - meta.lift) * 140 * dt;
-        meta.bounceVel *= Math.exp(-12 * dt);
-        meta.lift += meta.bounceVel * dt;
+        meta.bulgeVel += (goalBulge - meta.bulge) * 180 * dt;
+        meta.bulgeVel *= Math.exp(-13 * dt);
+        meta.bulge += meta.bulgeVel * dt;
 
-        root.position.y = meta.basePos.y + Math.max(-0.02, meta.lift);
-        const s = canLift ? 1.0 + Math.max(0, meta.lift) * 0.35 : 1.0;
-        root.scale.set(meta.baseScale.x * s, meta.baseScale.y * s, meta.baseScale.z * s);
+        const b = Math.max(-0.02, meta.bulge);
+        // Tiny grounded pop + noticeable plump bulge (1.0 -> 1.075x)
+        root.position.y = meta.basePos.y + b * 0.25;
+        const sx = 1.0 + b;
+        const sy = 1.0 + b * 1.25;
+        root.scale.set(meta.baseScale.x * sx, meta.baseScale.y * sy, meta.baseScale.z * sx);
+
+        // Subtle warm highlight on hovered dish
+        const emissiveVal = canBulge && isHovered ? 0x261400 : 0x000000;
+        meta.meshes.forEach((m) => {
+          if (m.material && m.material.emissive) {
+            m.material.emissive.setHex(emissiveVal);
+          }
+        });
       });
 
       // Animate 3D rising steam/smoke plumes
