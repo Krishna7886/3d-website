@@ -72,15 +72,15 @@
 
       <!-- Header Actions -->
       <div class="header-actions">
-        <button type="button" class="portal-pill-btn" id="open-customer-portal-btn" aria-label="Customer Login and Order Tracker">
+        <a href="customer.html" class="portal-pill-btn" id="open-customer-portal-btn" aria-label="Customer Login and Order Tracker">
           <span class="portal-dot customer-dot" aria-hidden="true"></span>
           <span id="header-customer-label">Customer</span>
-        </button>
+        </a>
 
-        <button type="button" class="portal-pill-btn owner-pill" id="open-owner-portal-btn" aria-label="Owner and Staff Login">
+        <a href="owner.html" class="portal-pill-btn owner-pill" id="open-owner-portal-btn" aria-label="Owner and Staff Login">
           <span class="portal-dot owner-dot" aria-hidden="true"></span>
           <span id="header-owner-label">Owner</span>
-        </button>
+        </a>
 
         <button type="button" class="cart-trigger" id="header-cart-btn" aria-label="Open shopping cart" aria-controls="cart-drawer" aria-expanded="false">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -130,8 +130,8 @@
 
     <div class="mobile-nav-footer">
       <div class="mobile-portal-row">
-        <button type="button" class="btn btn-outline btn-sm" id="mobile-customer-portal-btn">Customer Login</button>
-        <button type="button" class="btn btn-outline btn-sm" id="mobile-owner-portal-btn">Owner Login</button>
+        <a href="customer.html" class="btn btn-outline btn-sm" id="mobile-customer-portal-btn">Customer Login</a>
+        <a href="owner.html" class="btn btn-outline btn-sm" id="mobile-owner-portal-btn">Owner Login</a>
       </div>
       <button type="button" class="btn btn-primary btn-block" id="mobile-nav-cart-btn">
         View Cart (<span id="mobile-drawer-cart-count">0</span>)
@@ -492,12 +492,12 @@
         <a href="#contact">Contact</a>
       </div>
       <div class="footer-owner-tools">
-        <button type="button" class="footer-tool-btn" id="footer-customer-portal-btn">
+        <a href="customer.html" class="footer-tool-btn" id="footer-customer-portal-btn">
           Customer Order Portal
-        </button>
-        <button type="button" class="footer-tool-btn" id="open-owner-config-btn">
+        </a>
+        <a href="owner.html" class="footer-tool-btn" id="open-owner-config-btn">
           Owner Orders &amp; Price Login
-        </button>
+        </a>
       </div>
     </div>
     <div class="container footer-bottom">
@@ -619,6 +619,11 @@
           </div>
         </div>
 
+        <div class="form-group">
+          <label for="cust-email">Email Address (for status email alerts)</label>
+          <input type="email" id="cust-email" name="customerEmail" autocomplete="email" placeholder="you@example.com" />
+        </div>
+
         <div class="form-group" id="address-group">
           <label for="cust-address">Delivery Address <span class="req">*</span></label>
           <textarea id="cust-address" name="deliveryAddress" rows="2" required autocomplete="street-address" placeholder="Flat / House No., Street, Area"></textarea>
@@ -681,7 +686,7 @@
         <div class="post-wa-actions" id="post-wa-actions" hidden>
           <p id="post-order-status-msg">Order saved! Track its live kitchen status anytime in the <strong>Customer Portal</strong>.</p>
           <div class="post-order-btns">
-            <button type="button" class="btn btn-secondary btn-sm" id="post-open-tracker-btn">Track Order Status</button>
+            <a href="customer.html" class="btn btn-secondary btn-sm" id="post-open-tracker-btn">Track Order Status</a>
             <button type="button" class="btn btn-outline btn-sm" id="clear-cart-after-order-btn">Clear Cart</button>
           </div>
         </div>
@@ -703,239 +708,6 @@
     </div>
   </div>
 
-  <!-- CUSTOMER LOGIN & LIVE ORDER TRACKER MODAL -->
-  <div class="modal-backdrop" id="customer-portal-backdrop" hidden>
-    <div class="modal-dialog portal-modal" role="dialog" aria-modal="true" aria-labelledby="customer-portal-title">
-      <div class="modal-header">
-        <div>
-          <span class="eyebrow">Customer Account &amp; Order Tracker</span>
-          <h2 id="customer-portal-title">Customer Portal</h2>
-        </div>
-        <button type="button" class="icon-btn" id="customer-portal-close-btn" aria-label="Close customer portal">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
-        </button>
-      </div>
-
-      <div class="modal-body">
-        <!-- Customer Login View -->
-        <form id="customer-login-form" class="portal-auth-card">
-          <div class="notice-banner notice-info">
-            Sign in with your mobile number to auto-fill checkout, send orders directly to our live Google Sheet kitchen tracker, and track preparation status.
-            <br/><small>Demo Login: Mobile <code>9876501234</code> &bull; Passcode <code>1234</code> (or enter your own name &amp; number)</small>
-          </div>
-          <div class="form-grid">
-            <div class="form-group">
-              <label for="cust-login-name">Your Name</label>
-              <input type="text" id="cust-login-name" required placeholder="e.g. Ananya R." />
-            </div>
-            <div class="form-group">
-              <label for="cust-login-phone">Mobile Number or Email</label>
-              <input type="text" id="cust-login-phone" required placeholder="e.g. 9876501234" />
-            </div>
-          </div>
-          <div class="form-grid">
-            <div class="form-group">
-              <label for="cust-login-pass">Passcode</label>
-              <input type="password" id="cust-login-pass" required placeholder="e.g. 1234" />
-            </div>
-            <div class="form-group">
-              <label for="cust-login-addr">Default Delivery Address (Optional)</label>
-              <input type="text" id="cust-login-addr" placeholder="Flat, Street, Area" />
-            </div>
-          </div>
-          <div class="field-error" id="customer-login-error"></div>
-          <div class="modal-footer-actions">
-            <button type="button" class="btn btn-outline btn-sm" id="customer-demo-fill-btn">Fill Demo Account</button>
-            <button type="submit" class="btn btn-primary">Sign In as Customer &rarr;</button>
-          </div>
-        </form>
-
-        <!-- Customer Logged-In View -->
-        <div id="customer-dashboard-view" hidden>
-          <div class="portal-user-bar">
-            <div>
-              <strong id="customer-welcome-name">Welcome, Customer</strong>
-              <small id="customer-welcome-phone">9876501234</small>
-            </div>
-            <div class="portal-bar-actions">
-              <button type="button" class="btn btn-outline btn-sm" id="customer-refresh-orders-btn">Refresh Status</button>
-              <button type="button" class="btn btn-outline btn-sm" id="customer-logout-btn">Sign Out</button>
-            </div>
-          </div>
-
-          <div class="portal-orders-head">
-            <h3>Your Orders &amp; Live Kitchen Status</h3>
-            <label class="portal-filter-toggle">
-              <input type="checkbox" id="customer-show-all-toggle" />
-              <span>Show all store demo orders</span>
-            </label>
-          </div>
-
-          <div id="customer-orders-list" class="portal-orders-list"></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- OWNER / STAFF LOGIN, GOOGLE SHEETS ORDERS & PRICE STUDIO -->
-  <div class="modal-backdrop" id="owner-modal-backdrop" hidden>
-    <div class="modal-dialog owner-modal portal-modal-wide" role="dialog" aria-modal="true" aria-labelledby="owner-modal-title">
-      <div class="modal-header">
-        <div>
-          <span class="eyebrow">Staff &amp; Kitchen Control &bull; Google Sheets Sync</span>
-          <h2 id="owner-modal-title">Owner Orders &amp; Price Studio</h2>
-        </div>
-        <button type="button" class="icon-btn" id="owner-close-btn" aria-label="Close owner portal">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
-        </button>
-      </div>
-
-      <div class="modal-body">
-        <!-- Owner Login Gate -->
-        <form id="owner-login-form" class="portal-auth-card">
-          <div class="notice-banner notice-info">
-            Separate Owner / Staff authentication to check all orders, update order status (<code>Ordered</code> &rarr; <code>Preparing</code> &rarr; <code>On the Way</code> &rarr; <code>Delivered</code>), and edit menu &amp; combo prices.
-            <br/><small>Demo Staff Credentials: <code>owner@sridakshin.in</code> &bull; Passcode <code>admin123</code></small>
-          </div>
-          <div class="form-grid">
-            <div class="form-group">
-              <label for="owner-login-id">Owner / Staff ID</label>
-              <input type="text" id="owner-login-id" required placeholder="owner@sridakshin.in" />
-            </div>
-            <div class="form-group">
-              <label for="owner-login-pass">Staff Passcode</label>
-              <input type="password" id="owner-login-pass" required placeholder="admin123" />
-            </div>
-          </div>
-          <div class="field-error" id="owner-login-error"></div>
-          <div class="modal-footer-actions">
-            <button type="button" class="btn btn-outline btn-sm" id="owner-demo-fill-btn">Fill Demo Staff</button>
-            <button type="submit" class="btn btn-primary">Sign In to Owner Portal &rarr;</button>
-          </div>
-        </form>
-
-        <!-- Owner Authenticated Dashboard -->
-        <div id="owner-dashboard-view" hidden>
-          <div class="portal-user-bar">
-            <div>
-              <strong>Kitchen &amp; Price Manager</strong>
-              <small id="owner-sheet-sync-status">Synced with Google Sheet ID: 1klyu-iix7I-0Q5KKAkAGe1zPD6aQ75YGk4FFIdGa8RE</small>
-            </div>
-            <div class="portal-bar-actions">
-              <a href="https://docs.google.com/spreadsheets/d/1klyu-iix7I-0Q5KKAkAGe1zPD6aQ75YGk4FFIdGa8RE/edit" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" id="owner-open-gsheet-link">Open Google Sheet &#8599;</a>
-              <button type="button" class="btn btn-outline btn-sm" id="owner-logout-btn">Sign Out</button>
-            </div>
-          </div>
-
-          <!-- KPI Summary Row -->
-          <div class="owner-kpi-grid">
-            <div class="owner-kpi-card"><span>Total Orders</span><strong id="kpi-total-orders">0</strong></div>
-            <div class="owner-kpi-card"><span>Pending</span><strong id="kpi-pending-orders">0</strong></div>
-            <div class="owner-kpi-card"><span>On the Way</span><strong id="kpi-transit-orders">0</strong></div>
-            <div class="owner-kpi-card"><span>Delivered</span><strong id="kpi-delivered-orders">0</strong></div>
-            <div class="owner-kpi-card"><span>Revenue</span><strong id="kpi-total-revenue">Rs. 0</strong></div>
-          </div>
-
-          <!-- Owner Sub-Navigation Tabs -->
-          <div class="owner-tabs" role="tablist">
-            <button type="button" class="owner-tab active" data-owner-tab="orders">Orders Sheet</button>
-            <button type="button" class="owner-tab" data-owner-tab="prices">Prices &amp; Stock</button>
-            <button type="button" class="owner-tab" data-owner-tab="sheets">Google Sheet &amp; Store</button>
-          </div>
-
-          <!-- Tab 1: Orders Spreadsheet & Status Updater -->
-          <div class="owner-tab-panel" id="owner-panel-orders">
-            <div class="owner-sheet-toolbar">
-              <input type="search" id="owner-order-search" placeholder="Search Order ID, customer, phone, items..." />
-              <select id="owner-status-filter" aria-label="Filter orders by status">
-                <option value="All">All Statuses</option>
-                <option value="Ordered">Ordered</option>
-                <option value="Preparing">Preparing</option>
-                <option value="On the Way">On the Way</option>
-                <option value="Delivered">Delivered</option>
-                <option value="Cancelled">Cancelled</option>
-              </select>
-              <button type="button" class="btn btn-outline btn-sm" id="owner-sync-orders-btn">Sync Sheet</button>
-              <button type="button" class="btn btn-outline btn-sm" id="owner-export-csv-btn">Export CSV</button>
-            </div>
-
-            <div class="owner-table-wrap">
-              <table class="owner-sheet-table">
-                <thead>
-                  <tr>
-                    <th>Order ID</th>
-                    <th>Time</th>
-                    <th>Customer</th>
-                    <th>Phone</th>
-                    <th>Type &amp; Address</th>
-                    <th>Items</th>
-                    <th>Total</th>
-                    <th>Status</th>
-                  </tr>
-                </thead>
-                <tbody id="owner-orders-tbody"></tbody>
-              </table>
-            </div>
-          </div>
-
-          <!-- Tab 2: Menu & Combo Price Manager -->
-          <div class="owner-tab-panel" id="owner-panel-prices" hidden>
-            <p class="owner-panel-note">Edit any dish or combo price or availability below — updates apply live on the menu, 3D quick-add badges, and Google Sheets.</p>
-            <div id="owner-menu-editor" class="owner-menu-editor"></div>
-          </div>
-
-          <!-- Tab 3: Google Sheets Web App Link & Store Config -->
-          <div class="owner-tab-panel" id="owner-panel-sheets" hidden>
-            <div class="form-group">
-              <label for="cfg-gsheet-webapp">Google Apps Script Web App URL (Optional for live multi-device cloud sync)</label>
-              <div class="sheet-url-row">
-                <input type="url" id="cfg-gsheet-webapp" placeholder="https://script.google.com/macros/s/.../exec" />
-                <button type="button" class="btn btn-secondary btn-sm" id="cfg-save-webapp-btn">Connect &amp; Sync</button>
-              </div>
-              <small class="owner-panel-note">Spreadsheet linked: <code>1klyu-iix7I-0Q5KKAkAGe1zPD6aQ75YGk4FFIdGa8RE</code>. Deploy <code>google-apps-script/Code.gs</code> as a Web App from Extensions &rarr; Apps Script inside your Google Sheet and paste the URL above for real-time cloud writes.</small>
-            </div>
-
-            <div class="form-grid">
-              <div class="form-group">
-                <label for="cfg-name">Restaurant Name</label>
-                <input type="text" id="cfg-name" />
-              </div>
-              <div class="form-group">
-                <label for="cfg-whatsapp">WhatsApp Number</label>
-                <input type="text" id="cfg-whatsapp" inputmode="numeric" />
-              </div>
-              <div class="form-group">
-                <label for="cfg-hours">Opening Hours</label>
-                <input type="text" id="cfg-hours" />
-              </div>
-              <div class="form-group">
-                <label for="cfg-delivery">Home Delivery Charge (Rs.)</label>
-                <input type="number" id="cfg-delivery" min="0" step="1" />
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label for="cfg-address">Restaurant Address</label>
-              <input type="text" id="cfg-address" />
-            </div>
-
-            <div class="modal-footer-actions">
-              <button type="button" class="btn btn-outline" id="owner-reset-btn">Reset to config.js</button>
-              <button type="button" class="btn btn-secondary" id="owner-download-btn">Download config.js</button>
-              <button type="button" class="btn btn-primary" id="owner-save-preview-btn">Save Store Settings</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <!-- TOAST NOTIFICATION -->
   <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
 
@@ -943,6 +715,7 @@
   <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
   <script src="config.js"></script>
+  <script src="tiffin-sync.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
